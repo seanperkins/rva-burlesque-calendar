@@ -99,6 +99,68 @@ launchctl load ~/Library/LaunchAgents/com.rva-burlesque.update.plist
 launchctl load ~/Library/LaunchAgents/com.rva-burlesque.discover.plist
 ```
 
+## Optional report-only quality review
+
+Run the TypeSafe reviewer manually from this repository:
+
+```bash
+python3 scripts/review.py --sources gallery5 --env-file ../.env
+```
+
+Requires Python 3.10+, `agent-browser` on `PATH` with its Chromium installed,
+and a TypeSafe API key. No additional Python packages are needed.
+The command reads `TYPESAFE_API_KEY` from the process environment first, or from
+the explicitly named env file. Keep the key out of Git and command-line arguments.
+On this workspace, `../.env` is `/Users/sean/sites/.env`.
+
+This command is **not part of `update.sh` or either scheduled job**. It reads
+existing current/future and date-TBA entries, captures their public source pages
+in a separate disposable browser session, and asks TypeSafe about relevance,
+date evidence, venue evidence, announcement status, and candidate duplicates.
+Candidate fields and captured public text are sent to TypeSafe; extracted event
+descriptions and existing confirmation statuses are not used as source evidence.
+
+The console prints a summary and the path to
+`.cache/reviews/<run>/report.json`. The accompanying `evidence.json` contains
+rendered source text, URLs, capture timestamps, and browser snapshots.
+Both remain outside `site/` and are ignored by Git. The reviewer never edits
+events, promotes tentative entries, merges duplicates, regenerates feeds, or
+commits/pushes anything.
+
+| Option | Behavior |
+|---|---|
+| `--sources gallery5,outrva` | Restrict source IDs; omit to review all sources with eligible events. |
+| `--events /path/to/events.json` | Read another event dataset without modifying it. |
+| `--evidence /path/to/evidence.json` | Reuse saved public captures instead of opening a browser; repeat for multiple capture files. |
+| `--limit 20 --max-pairs 20 --max-pages 20` | Bound events, duplicate comparisons, and page captures; these are the defaults. `--max-pairs 0` disables duplicate checks. |
+| `--env-file ../.env` | Load the key only if it is not already in the process environment. |
+
+Saved evidence must be a JSON array of captures with `url`, `title`, `capturedAt`
+(an ISO timestamp with timezone), and `text`, not generated event records.
+URLs must match an event's source/direct URL or its configured source URL.
+Reused captures are historical evidence, not a fresh check of the website.
+
+Findings are advisory. Unknown or conflicting answers, cancellation/postponement,
+missing evidence, and confidence below 0.8 require human review. This threshold
+is not a calibrated accuracy guarantee. Failed source pages remain visible;
+usable matching pages can still be assessed. Shared pages are sent only once per
+comparison, and more than 60,000 characters of unique evidence yields an explicit
+unverified result rather than silently truncating the source.
+Pairs are considered within the selected subset: matching dates, or very similar
+titles when a date is unresolved. Omitted events, pairs, and capture pages are
+counted in the report. Times and prices are not independently verified.
+
+Exit status: `0` means the selected review produced judgments (findings may still
+need attention); `1` means source/API failures or unavailable evidence made the
+review incomplete; `2` means a configuration/input failure. No exit status is
+permission to publish.
+
+Run the deterministic behavior checks with:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
 ## Local Development
 
 ```bash
