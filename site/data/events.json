@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-20T13:00:05Z",
+  "lastUpdated": "2026-11-24T13:15:07Z",
   "events": [
     {
       "source": "gallery5",
@@ -467,6 +467,27 @@
       "instructor": null
     },
     {
+      "source": "gallery5",
+      "sourceUrl": "https://gallery5arts.org/calendar",
+      "title": "First Fridays: Yuletide Monsters First Friday Kick-off!",
+      "date": "2026-12-04",
+      "startTime": "17:00",
+      "endTime": "23:00",
+      "location": "Gallery5",
+      "address": "200 West Marshall Street, Richmond, VA 23220",
+      "cost": "Free",
+      "costValue": 0,
+      "url": "https://gallery5arts.org/calendar/first-fridays-yuletide-monsters-first-friday-kick-off-rva-krampusnacht",
+      "description": "RVA Krampusnacht's December First Friday kick-off with a group art exhibit, musical acts, special performances, burlesque, toy drive, vendors and more. Free to enter, donations appreciated.",
+      "tags": [
+        "festival",
+        "themed"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null
+    },
+    {
       "source": "blue-bee",
       "sourceUrl": "https://www.bluebeecider.com/events",
       "title": "Orchard After Dark December",
@@ -533,6 +554,27 @@
       "instructor": null
     },
     {
+      "source": "richmond-cultureworks",
+      "sourceUrl": "https://calendar.richmondcultureworks.org",
+      "title": "Vavoomsday",
+      "date": "2026-12-12",
+      "startTime": "19:00",
+      "endTime": "21:00",
+      "location": "Ember Music Hall",
+      "address": "309 E Broad St, Richmond, VA 23219",
+      "cost": "$25 - $60",
+      "costValue": 25.0,
+      "url": "https://www.etix.com/ticket/p/81194539/vavoomsday-richmond-ember-music-hall",
+      "description": "Marvel-themed burlesque show presented by Ellie Quinn Presents, a cheeky countdown to Doomsday. Doors at 6pm, 21+.",
+      "tags": [
+        "themed",
+        "adult"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null
+    },
+    {
       "source": "gallery5",
       "sourceUrl": "https://gallery5arts.org/calendar",
       "title": "RadQueer Productions presents SADQUEER",
@@ -545,6 +587,28 @@
       "costValue": 10.0,
       "url": "https://gallery5arts.org/calendar/2026/12/13/radqueer-productions-presents-sadqueer",
       "description": "A burlesque and variety celebration of the sad and the sultry, hosted by Mx. Casey Camp, featuring Hunny Du Bunns, Jo'Rie Tigerlily, Jungle Julia, Kill Gil, Leila Lovely, Mathis Menagerie, Mister E, Salem Sirene and Santobella Spark. Doors 6pm, show 7pm.",
+      "tags": [
+        "variety",
+        "themed",
+        "adult"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null
+    },
+    {
+      "source": "richmond-cultureworks",
+      "sourceUrl": "https://calendar.richmondcultureworks.org",
+      "title": "SADQUEER: a burlesque & variety show",
+      "date": "2026-12-13",
+      "startTime": "19:00",
+      "endTime": null,
+      "location": "Gallery5",
+      "address": "200 W Marshall St, Richmond, VA 23220",
+      "cost": "$10-$25 sliding scale",
+      "costValue": 10.0,
+      "url": "https://www.tinyurl.com/sadqueer",
+      "description": "RadQueer Productions presents a burlesque and variety celebration of the sad and sultry, hosted by Mx. Casey Camp. Doors at 6 PM, 18+.",
       "tags": [
         "variety",
         "themed",

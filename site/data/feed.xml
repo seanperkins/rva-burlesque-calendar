@@ -6,7 +6,7 @@
   <description>Burlesque shows in Richmond, VA. Confirmed dates only; tentative [TBD] dates are kept out of the feed until firmed up.</description>
   <atom:link href="https://seanperkins.github.io/rva-burlesque-calendar/data/feed.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Fri, 20 Nov 2026 13:00:05 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 24 Nov 2026 13:15:07 +0000</lastBuildDate>
   <generator>scripts/generate_rss.py</generator>
   <item>
     <title>Spooky-ish, Presented by SparkDazzle Entertainment</title>
@@ -210,6 +210,15 @@
     <category>adult</category>
   </item>
   <item>
+    <title>First Fridays: Yuletide Monsters First Friday Kick-off!</title>
+    <link>https://gallery5arts.org/calendar/first-fridays-yuletide-monsters-first-friday-kick-off-rva-krampusnacht</link>
+    <guid isPermaLink="false">2026-12-04-1700-gallery5@rvaburlesque</guid>
+    <pubDate>Fri, 04 Dec 2026 17:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, December 4, 2026 · 5pm – 11pm</p><p><strong>Where:</strong> Gallery5, 200 West Marshall Street, Richmond, VA 23220</p><p><strong>Cost:</strong> Free</p><p>RVA Krampusnacht&#x27;s December First Friday kick-off with a group art exhibit, musical acts, special performances, burlesque, toy drive, vendors and more. Free to enter, donations appreciated.</p>]]></description>
+    <category>festival</category>
+    <category>themed</category>
+  </item>
+  <item>
     <title>Orchard After Dark December</title>
     <link>https://www.bluebeecider.com/facebook-event/orchard-after-dark-december/</link>
     <guid isPermaLink="false">2026-12-04-2000-blue-bee@rvaburlesque</guid>
@@ -240,11 +249,30 @@
     <category>recurring</category>
   </item>
   <item>
+    <title>Vavoomsday</title>
+    <link>https://www.etix.com/ticket/p/81194539/vavoomsday-richmond-ember-music-hall</link>
+    <guid isPermaLink="false">2026-12-12-1900-richmond-cultureworks@rvaburlesque</guid>
+    <pubDate>Sat, 12 Dec 2026 19:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, December 12, 2026 · 7pm – 9pm</p><p><strong>Where:</strong> Ember Music Hall, 309 E Broad St, Richmond, VA 23219</p><p><strong>Cost:</strong> $25 - $60</p><p>Marvel-themed burlesque show presented by Ellie Quinn Presents, a cheeky countdown to Doomsday. Doors at 6pm, 21+.</p>]]></description>
+    <category>themed</category>
+    <category>adult</category>
+  </item>
+  <item>
     <title>RadQueer Productions presents SADQUEER</title>
     <link>https://gallery5arts.org/calendar/2026/12/13/radqueer-productions-presents-sadqueer</link>
     <guid isPermaLink="false">2026-12-13-1800-gallery5@rvaburlesque</guid>
     <pubDate>Sun, 13 Dec 2026 18:00:00 +0000</pubDate>
     <description><![CDATA[<p><strong>When:</strong> Sunday, December 13, 2026 · 6pm – 10pm</p><p><strong>Where:</strong> Gallery5, 200 West Marshall Street, Richmond, VA 23220</p><p><strong>Cost:</strong> $10-$25 sliding scale</p><p>A burlesque and variety celebration of the sad and the sultry, hosted by Mx. Casey Camp, featuring Hunny Du Bunns, Jo&#x27;Rie Tigerlily, Jungle Julia, Kill Gil, Leila Lovely, Mathis Menagerie, Mister E, Salem Sirene and Santobella Spark. Doors 6pm, show 7pm.</p>]]></description>
+    <category>variety</category>
+    <category>themed</category>
+    <category>adult</category>
+  </item>
+  <item>
+    <title>SADQUEER: a burlesque &amp; variety show</title>
+    <link>https://www.tinyurl.com/sadqueer</link>
+    <guid isPermaLink="false">2026-12-13-1900-richmond-cultureworks@rvaburlesque</guid>
+    <pubDate>Sun, 13 Dec 2026 19:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, December 13, 2026 · 7pm</p><p><strong>Where:</strong> Gallery5, 200 W Marshall St, Richmond, VA 23220</p><p><strong>Cost:</strong> $10-$25 sliding scale</p><p>RadQueer Productions presents a burlesque and variety celebration of the sad and sultry, hosted by Mx. Casey Camp. Doors at 6 PM, 18+.</p>]]></description>
     <category>variety</category>
     <category>themed</category>
     <category>adult</category>
