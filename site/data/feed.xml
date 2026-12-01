@@ -6,7 +6,7 @@
   <description>Burlesque shows in Richmond, VA. Confirmed dates only; tentative [TBD] dates are kept out of the feed until firmed up.</description>
   <atom:link href="https://seanperkins.github.io/rva-burlesque-calendar/data/feed.xml" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Fri, 27 Nov 2026 13:00:04 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 13:12:23 +0000</lastBuildDate>
   <generator>scripts/generate_rss.py</generator>
   <item>
     <title>Spooky-ish, Presented by SparkDazzle Entertainment</title>
@@ -230,6 +230,15 @@
     <category>recurring</category>
   </item>
   <item>
+    <title>The Untitled Christmas Show, a Christmas Cabaret</title>
+    <link>https://www.dreamhausrva.com/event-details-registration/the-untitled-christmas-show-a-christmas-cabaret</link>
+    <guid isPermaLink="false">2026-12-05-1900-dreamhaus@rvaburlesque</guid>
+    <pubDate>Sat, 05 Dec 2026 19:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, December 5, 2026 · 7pm – 11pm</p><p><strong>Where:</strong> DreamHaus, 110 N 18th St, Richmond, VA 23223</p><p>A cabaret of classic Christmas songs hosted by Alvan with new hire Kameron, billed as &#x27;The Play That Goes Wrong&#x27; meets &#x27;Christmas at Rockefeller Center&#x27;.</p>]]></description>
+    <category>themed</category>
+    <category>adult</category>
+  </item>
+  <item>
     <title>Nerdy Thirsty Thursdays</title>
     <link>https://gallery5arts.org/calendar</link>
     <guid isPermaLink="false">2026-12-10-2000-gallery5@rvaburlesque</guid>
@@ -275,6 +284,25 @@
     <description><![CDATA[<p><strong>When:</strong> Sunday, December 13, 2026 · 7pm</p><p><strong>Where:</strong> Gallery5, 200 W Marshall St, Richmond, VA 23220</p><p><strong>Cost:</strong> $10-$25 sliding scale</p><p>RadQueer Productions presents a burlesque and variety celebration of the sad and sultry, hosted by Mx. Casey Camp. Doors at 6 PM, 18+.</p>]]></description>
     <category>variety</category>
     <category>themed</category>
+    <category>adult</category>
+  </item>
+  <item>
+    <title>Lovely Holiday Four! | 18+</title>
+    <link>https://gallery5arts.org/calendar</link>
+    <guid isPermaLink="false">2026-12-19-2000-gallery5@rvaburlesque</guid>
+    <pubDate>Sat, 19 Dec 2026 20:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, December 19, 2026 · 8pm – 11pm</p><p><strong>Where:</strong> Gallery5, 200 West Marshall Street, Richmond, VA 23220</p><p>Kayy Lovely&#x27;s annual Christmas party show, year four, with a cast including Jo&#x27;Rie Tigerlily, Jungle Julia, Mx. Casey Camp, Poppy la Fae, Qing Blaze, Storm Psycho 6 and host Venessa Chevelle. Doors 8 PM, show 9 PM.</p>]]></description>
+    <category>variety</category>
+    <category>themed</category>
+    <category>adult</category>
+  </item>
+  <item>
+    <title>Burlesque Right Meow</title>
+    <link>https://basiccityrva.com/calendar</link>
+    <guid isPermaLink="false">2027-01-29-1930-basic-city@rvaburlesque</guid>
+    <pubDate>Fri, 29 Jan 2027 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, January 29, 2027 · 7:30pm – 10pm</p><p><strong>Where:</strong> Basic City RVA, 212 W 6th St, Richmond, VA 23224</p><p>Burlesque Right Meow show listed on the Basic City RVA public events calendar.</p>]]></description>
+    <category>variety</category>
     <category>adult</category>
   </item>
 </channel>

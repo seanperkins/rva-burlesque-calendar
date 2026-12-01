@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-27T13:00:04Z",
+  "lastUpdated": "2026-12-01T13:12:23Z",
   "events": [
     {
       "source": "gallery5",
@@ -511,6 +511,27 @@
       "instructor": null
     },
     {
+      "source": "dreamhaus",
+      "sourceUrl": "https://www.instagram.com/dreamhausrva/",
+      "title": "The Untitled Christmas Show, a Christmas Cabaret",
+      "date": "2026-12-05",
+      "startTime": "19:00",
+      "endTime": "23:00",
+      "location": "DreamHaus",
+      "address": "110 N 18th St, Richmond, VA 23223",
+      "cost": "",
+      "costValue": null,
+      "url": "https://www.dreamhausrva.com/event-details-registration/the-untitled-christmas-show-a-christmas-cabaret",
+      "description": "A cabaret of classic Christmas songs hosted by Alvan with new hire Kameron, billed as 'The Play That Goes Wrong' meets 'Christmas at Rockefeller Center'.",
+      "tags": [
+        "themed",
+        "adult"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null
+    },
+    {
       "source": "gallery5",
       "sourceUrl": "https://gallery5arts.org/calendar",
       "title": "Nerdy Thirsty Thursdays",
@@ -616,6 +637,49 @@
       ],
       "status": "confirmed",
       "registrationStatus": "available",
+      "instructor": null
+    },
+    {
+      "source": "gallery5",
+      "sourceUrl": "https://gallery5arts.org/calendar",
+      "title": "Lovely Holiday Four! | 18+",
+      "date": "2026-12-19",
+      "startTime": "20:00",
+      "endTime": "23:00",
+      "location": "Gallery5",
+      "address": "200 West Marshall Street, Richmond, VA 23220",
+      "cost": "",
+      "costValue": null,
+      "url": "https://gallery5arts.org/calendar",
+      "description": "Kayy Lovely's annual Christmas party show, year four, with a cast including Jo'Rie Tigerlily, Jungle Julia, Mx. Casey Camp, Poppy la Fae, Qing Blaze, Storm Psycho 6 and host Venessa Chevelle. Doors 8 PM, show 9 PM.",
+      "tags": [
+        "variety",
+        "themed",
+        "adult"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null
+    },
+    {
+      "source": "basic-city",
+      "sourceUrl": "https://basiccityrva.com/",
+      "title": "Burlesque Right Meow",
+      "date": "2027-01-29",
+      "startTime": "19:30",
+      "endTime": "22:00",
+      "location": "Basic City RVA",
+      "address": "212 W 6th St, Richmond, VA 23224",
+      "cost": "",
+      "costValue": null,
+      "url": "https://basiccityrva.com/calendar",
+      "description": "Burlesque Right Meow show listed on the Basic City RVA public events calendar.",
+      "tags": [
+        "variety",
+        "adult"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
       "instructor": null
     }
   ]
