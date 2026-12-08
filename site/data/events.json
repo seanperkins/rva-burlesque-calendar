@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-04T13:00:43Z",
+  "lastUpdated": "2026-12-08T13:12:19Z",
   "events": [
     {
       "source": "gallery5",
@@ -575,6 +575,27 @@
       "instructor": null
     },
     {
+      "source": "burlesque-right-meow",
+      "sourceUrl": "https://burlesquerightmeow.ticketspice.com/",
+      "title": "Pours and Pasties Burlesque and Variety Show",
+      "date": "2026-12-12",
+      "startTime": null,
+      "endTime": null,
+      "location": "Strangeways Brewing",
+      "address": "Scott's Addition, Richmond, VA",
+      "cost": "",
+      "costValue": null,
+      "url": "https://buytickets.at/burlesquerightmeowllc/2512512",
+      "description": "Burlesque Right Meow's recurring burlesque and variety show at Strangeways Brewing in Scott's Addition.",
+      "tags": [
+        "variety",
+        "recurring"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null
+    },
+    {
       "source": "richmond-cultureworks",
       "sourceUrl": "https://calendar.richmondcultureworks.org",
       "title": "Vavoomsday",
@@ -589,6 +610,27 @@
       "description": "Marvel-themed burlesque show presented by Ellie Quinn Presents, a cheeky countdown to Doomsday. Doors at 6pm, 21+.",
       "tags": [
         "themed",
+        "adult"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null
+    },
+    {
+      "source": "richmond-cultureworks",
+      "sourceUrl": "https://calendar.richmondcultureworks.org",
+      "title": "Pours and Pasties Burlesque and Variety Show!",
+      "date": "2026-12-12",
+      "startTime": "20:30",
+      "endTime": "23:00",
+      "location": "Strangeways Brewing RVA \u2013 Scotts Addition",
+      "address": "3110 W Leigh St, Richmond, VA 23230",
+      "cost": "$15 - $22",
+      "costValue": 15.0,
+      "url": "https://calendar.richmondcultureworks.org/events/pours-and-pasties-burlesque-and-variety-show-6/",
+      "description": "Burlesque and variety show presented by Burlesque Right Meow at Strangeways Brewing. Tickets are $15 in advance, $20 at the door, and $22 for VIP reserved seating.",
+      "tags": [
+        "variety",
         "adult"
       ],
       "status": "confirmed",
@@ -633,6 +675,27 @@
       "tags": [
         "variety",
         "themed",
+        "adult"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null
+    },
+    {
+      "source": "crescent-collective",
+      "sourceUrl": "https://www.rvacrescentcollective.com/events",
+      "title": "Karaokque - Karaoke Sing & Striptactular",
+      "date": "2026-12-17",
+      "startTime": "19:00",
+      "endTime": null,
+      "location": "Crescent Collective",
+      "address": "1800 Decatur St, Richmond, VA 23224",
+      "cost": "$10",
+      "costValue": 10.0,
+      "url": "https://www.rvacrescentcollective.com/events",
+      "description": "Karaoke party with burlesque from open to close, hosted by Saffron Soleil & Venessa Chevelle, featuring Kayy Lovely, Catleesi & Nostra Dad Ass. Burlesque-style intermission set to your singing; show at 8PM.",
+      "tags": [
+        "variety",
         "adult"
       ],
       "status": "confirmed",
