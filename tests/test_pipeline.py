@@ -76,6 +76,11 @@ class MergeTests(unittest.TestCase):
             covered_sources={"gallery5", "ember"}, now_utc=NOW)
         self.assertEqual([row["title"] for row in merged], ["Ended", "Untouched", "Fresh"])
 
+    def test_confirmed_show_replaces_that_months_tentative_row(self):
+        existing = [event(title="Guess", status="tentative", tentative=True, date="2026-12-26")]
+        merged = merge_events(existing, [event(title="Announced")], now_utc=NOW)
+        self.assertEqual([row["title"] for row in merged], ["Announced"])
+
     def test_failed_source_is_not_covered(self):
         def fail(source):
             raise RuntimeError("blocked")
