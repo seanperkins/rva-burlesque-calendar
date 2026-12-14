@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-11T13:00:03Z",
+  "lastUpdated": "2026-12-14T22:59:07Z",
   "events": [
     {
       "source": "gallery5",
@@ -20,21 +20,22 @@
       ],
       "status": "confirmed",
       "registrationStatus": "available",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "reveler",
       "sourceUrl": "https://www.revelerexperiences.com/events",
-      "title": "R\u00e9v\u00e9ler Cabaret: Halloween Edition",
+      "title": "Révéler Cabaret: Halloween Edition",
       "date": "2026-10-30",
       "startTime": "20:00",
       "endTime": null,
-      "location": "R\u00e9v\u00e9ler",
+      "location": "Révéler",
       "address": null,
       "cost": "",
       "costValue": null,
       "url": "https://www.revelerexperiences.com/event/reveler-cabaret-halloween-edition-2026",
-      "description": "Halloween edition of R\u00e9v\u00e9ler Cabaret featuring Qing Blaze, Alisa Miles, Gordita Maricona \"The Vampire Goddess of Burlesque\", Jo'Rie Tigerlily and more.",
+      "description": "Halloween edition of Révéler Cabaret featuring Qing Blaze, Alisa Miles, Gordita Maricona \"The Vampire Goddess of Burlesque\", Jo'Rie Tigerlily and more.",
       "tags": [
         "variety",
         "themed",
@@ -42,7 +43,8 @@
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "dreamhaus",
@@ -64,7 +66,8 @@
       ],
       "status": "confirmed",
       "registrationStatus": "available",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "rva-burlesque-festival",
@@ -86,7 +89,8 @@
       ],
       "status": "confirmed",
       "registrationStatus": "available",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "brm-linktree",
@@ -107,12 +111,13 @@
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "rva-burlesque-festival",
       "sourceUrl": "https://rvaburlesquefestival.com/",
-      "title": "RVA Burlesque Festival 2026 \u2013 Thursday",
+      "title": "RVA Burlesque Festival 2026 – Thursday",
       "date": "2026-11-05",
       "startTime": null,
       "endTime": null,
@@ -128,12 +133,13 @@
       ],
       "status": "confirmed",
       "registrationStatus": "available",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "richmond-cultureworks",
       "sourceUrl": "https://calendar.richmondcultureworks.org",
-      "title": "RVA Burlesque Festival \u2013 Thursday Night",
+      "title": "RVA Burlesque Festival – Thursday Night",
       "date": "2026-11-05",
       "startTime": "19:00",
       "endTime": "23:00",
@@ -149,12 +155,13 @@
       ],
       "status": "confirmed",
       "registrationStatus": "available",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "rva-burlesque-festival",
       "sourceUrl": "https://rvaburlesquefestival.com/",
-      "title": "RVA Burlesque Festival 2026 \u2013 Friday",
+      "title": "RVA Burlesque Festival 2026 – Friday",
       "date": "2026-11-06",
       "startTime": null,
       "endTime": null,
@@ -170,12 +177,13 @@
       ],
       "status": "confirmed",
       "registrationStatus": "available",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "richmond-cultureworks",
       "sourceUrl": "https://calendar.richmondcultureworks.org",
-      "title": "RVA Burlesque Festival \u2013 Friday Night",
+      "title": "RVA Burlesque Festival – Friday Night",
       "date": "2026-11-06",
       "startTime": "19:00",
       "endTime": "23:00",
@@ -191,12 +199,13 @@
       ],
       "status": "confirmed",
       "registrationStatus": "available",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "rva-burlesque-festival",
       "sourceUrl": "https://rvaburlesquefestival.com/",
-      "title": "RVA Burlesque Festival 2026 \u2013 Saturday",
+      "title": "RVA Burlesque Festival 2026 – Saturday",
       "date": "2026-11-07",
       "startTime": null,
       "endTime": null,
@@ -212,12 +221,13 @@
       ],
       "status": "confirmed",
       "registrationStatus": "available",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "richmond-cultureworks",
       "sourceUrl": "https://calendar.richmondcultureworks.org",
-      "title": "RVA Burlesque Festival \u2013 Saturday Night",
+      "title": "RVA Burlesque Festival – Saturday Night",
       "date": "2026-11-07",
       "startTime": "19:00",
       "endTime": "23:00",
@@ -233,7 +243,8 @@
       ],
       "status": "confirmed",
       "registrationStatus": "available",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "gallery5",
@@ -254,7 +265,8 @@
       ],
       "status": "confirmed",
       "registrationStatus": "available",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "gallery5",
@@ -276,7 +288,8 @@
       ],
       "status": "confirmed",
       "registrationStatus": "available",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "gallery5",
@@ -296,7 +309,8 @@
       ],
       "status": "confirmed",
       "registrationStatus": "available",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "crescent-collective",
@@ -317,7 +331,8 @@
       ],
       "status": "confirmed",
       "registrationStatus": "available",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "crescent-collective",
@@ -339,7 +354,8 @@
       ],
       "status": "confirmed",
       "registrationStatus": "available",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "gallery5",
@@ -360,28 +376,8 @@
       ],
       "status": "confirmed",
       "registrationStatus": "available",
-      "instructor": null
-    },
-    {
-      "source": "basic-city",
-      "sourceUrl": "https://basiccityrva.com/",
-      "title": "Nerdleque by Psycho 7 Productions",
-      "date": "2026-11-27",
-      "startTime": "19:00",
-      "endTime": "22:00",
-      "location": "Basic City Beer Co.",
-      "address": "212 W 6th St, Richmond, VA 23224",
-      "cost": "",
-      "costValue": null,
-      "url": "https://basiccityrva.com/calendar",
-      "description": "Nerdleque (nerd-themed burlesque) presented by Psycho 7 Productions at Basic City Beer Co. Listed on the venue's Events calendar.",
-      "tags": [
-        "themed",
-        "adult"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "unknown",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "basic-city",
@@ -402,7 +398,8 @@
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "brm-linktree",
@@ -423,27 +420,8 @@
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
-      "instructor": null
-    },
-    {
-      "source": "basic-city",
-      "sourceUrl": "https://basiccityrva.com/",
-      "title": "Burlesque Right Meow",
-      "date": "2026-11-28",
-      "startTime": "19:30",
-      "endTime": "22:00",
-      "location": "Basic City Beer Co.",
-      "address": "212 W 6th St, Richmond, VA 23224",
-      "cost": "",
-      "costValue": null,
-      "url": "https://basiccityrva.com/calendar",
-      "description": "Burlesque Right Meow show listed on the Basic City RVA public events calendar.",
-      "tags": [
-        "adult"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "unknown",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "basic-city",
@@ -464,7 +442,8 @@
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "gallery5",
@@ -485,7 +464,8 @@
       ],
       "status": "confirmed",
       "registrationStatus": "available",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "blue-bee",
@@ -508,7 +488,8 @@
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "dreamhaus",
@@ -529,7 +510,8 @@
       ],
       "status": "confirmed",
       "registrationStatus": "available",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "gallery5",
@@ -551,28 +533,8 @@
       ],
       "status": "confirmed",
       "registrationStatus": "available",
-      "instructor": null
-    },
-    {
-      "source": "brm-linktree",
-      "sourceUrl": "https://linktr.ee/burlesquerightmeow",
-      "title": "Pours and Pasties Burlesque and Variety Show",
-      "date": "2026-12-12",
-      "startTime": null,
-      "endTime": null,
-      "location": "Strangeways Brewing - Scott's Addition",
-      "address": null,
-      "cost": "",
-      "costValue": null,
-      "url": "https://buytickets.at/burlesquerightmeowllc/2512512",
-      "description": "Burlesque and variety show presented by Burlesque Right Meow at Strangeways Brewing in Scott's Addition.",
-      "tags": [
-        "variety",
-        "recurring"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "unknown",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "burlesque-right-meow",
@@ -593,7 +555,30 @@
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "brm-linktree",
+      "sourceUrl": "https://linktr.ee/burlesquerightmeow",
+      "title": "Pours and Pasties Burlesque and Variety Show",
+      "date": "2026-12-12",
+      "startTime": null,
+      "endTime": null,
+      "location": "Strangeways Brewing - Scott's Addition",
+      "address": null,
+      "cost": "",
+      "costValue": null,
+      "url": "https://buytickets.at/burlesquerightmeowllc/2512512",
+      "description": "Burlesque and variety show presented by Burlesque Right Meow at Strangeways Brewing in Scott's Addition.",
+      "tags": [
+        "variety",
+        "recurring"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "richmond-cultureworks",
@@ -614,7 +599,8 @@
       ],
       "status": "confirmed",
       "registrationStatus": "available",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "richmond-cultureworks",
@@ -623,7 +609,7 @@
       "date": "2026-12-12",
       "startTime": "20:30",
       "endTime": "23:00",
-      "location": "Strangeways Brewing RVA \u2013 Scotts Addition",
+      "location": "Strangeways Brewing RVA – Scotts Addition",
       "address": "3110 W Leigh St, Richmond, VA 23230",
       "cost": "$15 - $22",
       "costValue": 15.0,
@@ -635,7 +621,8 @@
       ],
       "status": "confirmed",
       "registrationStatus": "available",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "gallery5",
@@ -657,29 +644,8 @@
       ],
       "status": "confirmed",
       "registrationStatus": "available",
-      "instructor": null
-    },
-    {
-      "source": "richmond-cultureworks",
-      "sourceUrl": "https://calendar.richmondcultureworks.org",
-      "title": "SADQUEER: a burlesque & variety show",
-      "date": "2026-12-13",
-      "startTime": "19:00",
-      "endTime": null,
-      "location": "Gallery5",
-      "address": "200 W Marshall St, Richmond, VA 23220",
-      "cost": "$10-$25 sliding scale",
-      "costValue": 10.0,
-      "url": "https://www.tinyurl.com/sadqueer",
-      "description": "RadQueer Productions presents a burlesque and variety celebration of the sad and sultry, hosted by Mx. Casey Camp. Doors at 6 PM, 18+.",
-      "tags": [
-        "variety",
-        "themed",
-        "adult"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "crescent-collective",
@@ -690,17 +656,18 @@
       "endTime": null,
       "location": "Crescent Collective",
       "address": "1800 Decatur St, Richmond, VA 23224",
-      "cost": "$10",
-      "costValue": 10.0,
-      "url": "https://www.rvacrescentcollective.com/events",
-      "description": "Karaoke party with burlesque from open to close, hosted by Saffron Soleil & Venessa Chevelle, featuring Kayy Lovely, Catleesi & Nostra Dad Ass. Burlesque-style intermission set to your singing; show at 8PM.",
+      "cost": "$10 at the door",
+      "costValue": 10,
+      "url": "https://www.rvacrescentcollective.com/events/karaokque-karaoke-sing-striptactular",
+      "description": "Karaoke party with burlesque from open to close, hosted by Saffron Soleil & Venessa Chevelle. Featuring Kayy Lovely, Catleesi & Nostra Dad Ass. Doors and sign-ups at 7PM, karaoke at 7:30PM, show at 8PM. Sober friendly.",
       "tags": [
         "variety",
         "adult"
       ],
       "status": "confirmed",
-      "registrationStatus": "available",
-      "instructor": null
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "gallery5",
@@ -711,18 +678,63 @@
       "endTime": "23:00",
       "location": "Gallery5",
       "address": "200 West Marshall Street, Richmond, VA 23220",
+      "cost": "From $23.18",
+      "costValue": 23.18,
+      "url": "https://www.eventbrite.com/e/lovely-holiday-four-tickets-1975036048989",
+      "description": "Gallery5's 3rd Saturday burlesque night: Kayy Lovely and her holiday misfits throw the Christmas party of the year. Doors 8pm, show 9pm, 18+ only. Cast: Jo'Rie Tigerlily, Jungle Julia, Kayy Lovely, Mx. Casey Camp, Poppy la Fae, Qing Blaze, Storm Psycho 6, and host Venessa Chevelle. Gogo: Serenity Siren. Kittens: Darshe Dazzles and Serenity Siren.",
+      "tags": [
+        "themed",
+        "adult",
+        "recurring"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "brm-linktree",
+      "sourceUrl": "https://linktr.ee/burlesquerightmeow",
+      "title": "Twisted Tassels: A Metal Burlesque Awakening",
+      "date": "2027-01-09",
+      "startTime": null,
+      "endTime": null,
+      "location": "Firehouse Theatre",
+      "address": "Richmond, VA",
       "cost": "",
       "costValue": null,
-      "url": "https://gallery5arts.org/calendar",
-      "description": "Kayy Lovely's annual Christmas party show, year four, with a cast including Jo'Rie Tigerlily, Jungle Julia, Mx. Casey Camp, Poppy la Fae, Qing Blaze, Storm Psycho 6 and host Venessa Chevelle. Doors 8 PM, show 9 PM.",
+      "url": "https://firehousetheatre.ludus.com/200560922",
+      "description": "Metal burlesque show listed on the Burlesque Right Meow link hub. The page gave no time. The ticket page was blocked by a Cloudflare check, so no price was read.",
       "tags": [
-        "variety",
+        "themed",
+        "adult"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "firehouse",
+      "sourceUrl": "https://www.firehousetheatre.org/events",
+      "title": "Burlesque Right Meow: Twisted Tassels: A Metal Burlesque Awakening",
+      "date": "2027-01-09",
+      "startTime": "20:00",
+      "endTime": "22:00",
+      "location": "Firehouse Theatre",
+      "address": "1609 West Broad Street, Richmond, VA 23220",
+      "cost": "$20 in advance, $25 day of show; $30 VIP",
+      "costValue": 20,
+      "url": "https://www.firehousetheatre.org/events/burlesque-right-meow-twisted-tassels-a-metal-burlesque-awakening",
+      "description": "A metal-themed burlesque show with thrashing guitars and dark, heavy beats. Doors at 7:30pm, show at 8pm. VIP tickets include reserved seating in the front two rows, a raffle ticket and a gift from Burlesque Right Meow.",
+      "tags": [
         "themed",
         "adult"
       ],
       "status": "confirmed",
       "registrationStatus": "available",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     },
     {
       "source": "basic-city",
@@ -743,7 +755,8 @@
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
-      "instructor": null
+      "instructor": null,
+      "endDate": null
     }
   ]
 }
