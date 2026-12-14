@@ -197,12 +197,76 @@ function eventMatchesFilters(event, { ignoreTentative = false } = {}) {
     return true;
 }
 
+const RICHMOND_TZ = "America/New_York";
+const DEFAULT_DURATION_HOURS = 2;
+
+function addCalendarDays(dateStr, days) {
+    const [y, m, d] = dateStr.split("-").map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d + days));
+    return dt.toISOString().slice(0, 10);
+}
+
+function getRichmondOffsetMs(utcMs) {
+    const fmt = new Intl.DateTimeFormat("en-US", {
+        timeZone: RICHMOND_TZ,
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit",
+        hourCycle: "h23"
+    });
+    const parts = Object.fromEntries(fmt.formatToParts(new Date(utcMs)).map(p => [p.type, p.value]));
+    const asUtc = Date.UTC(
+        Number(parts.year), Number(parts.month) - 1, Number(parts.day),
+        Number(parts.hour), Number(parts.minute), Number(parts.second)
+    );
+    return asUtc - utcMs;
+}
+
+function richmondWallToUtcMs(dateStr, timeStr) {
+    const [y, m, d] = dateStr.split("-").map(Number);
+    const [hh, mm] = (timeStr || "00:00").split(":").map(Number);
+    const guess = Date.UTC(y, m - 1, d, hh, mm, 0);
+    const offset1 = getRichmondOffsetMs(guess);
+    const adjusted = guess - offset1;
+    const offset2 = getRichmondOffsetMs(adjusted);
+    return guess - offset2;
+}
+
+function resolveEndDateTime(event) {
+    if (!event || !event.date) return null;
+    if (event.startTime) {
+        if (event.endDate && event.endTime) {
+            return { endDate: event.endDate, endTime: event.endTime, allDay: false };
+        }
+        if (event.endTime) {
+            const endDate = event.endTime <= event.startTime
+                ? addCalendarDays(event.date, 1)
+                : event.date;
+            return { endDate, endTime: event.endTime, allDay: false };
+        }
+        const [h, m] = event.startTime.split(":").map(Number);
+        const totalMinutes = h * 60 + m + DEFAULT_DURATION_HOURS * 60;
+        const dayShift = Math.floor(totalMinutes / 1440);
+        const rem = totalMinutes % 1440;
+        const endDate = event.endDate || addCalendarDays(event.date, dayShift);
+        const endTime = `${String(Math.floor(rem / 60)).padStart(2, "0")}:${String(rem % 60).padStart(2, "0")}`;
+        return { endDate, endTime, allDay: false };
+    }
+    const baseEnd = event.endDate || event.date;
+    return { endDate: addCalendarDays(baseEnd, 1), endTime: "00:00", allDay: true };
+}
+
+function isEventActive(event, nowMs = Date.now()) {
+    if (!event || !event.date) return false;
+    const end = resolveEndDateTime(event);
+    if (!end) return false;
+    return richmondWallToUtcMs(end.endDate, end.endTime) > nowMs;
+}
+
 function applyFilters() {
-    const today = new Date().toISOString().split("T")[0];
+    const nowMs = Date.now();
 
     filteredDated = datedEvents.filter(event => {
-        const endRef = event.endDate || event.date;
-        if (endRef < today) return false;
+        if (!isEventActive(event, nowMs)) return false;
         return eventMatchesFilters(event);
     });
 
@@ -214,21 +278,20 @@ function applyFilters() {
     filteredTBA = tbaEvents.filter(eventMatchesFilters);
     filteredTBA.sort((a, b) => (a.expectedMonth || "").localeCompare(b.expectedMonth || ""));
 
-    updateTBDCount(today);
+    updateTBDCount(nowMs);
     renderList();
     renderCalendar();
     if (mapInstance) drawMap();
 }
 
-function updateTBDCount(today) {
+function updateTBDCount(nowMs) {
     if (!tbdCountEl) return;
     if (filterTBD && filterTBD.checked) {
         tbdCountEl.textContent = "";
         return;
     }
     const hidden = datedEvents.filter(event => {
-        const endRef = event.endDate || event.date;
-        if (endRef < today) return false;
+        if (!isEventActive(event, nowMs)) return false;
         if (!event.tentative) return false;
         return eventMatchesFilters(event, { ignoreTentative: true });
     }).length;
@@ -337,33 +400,46 @@ function renderList() {
 }
 
 function foldICSLine(line) {
-    const maxLen = 75;
-    if (line.length <= maxLen) return line;
-    let result = line.substring(0, maxLen);
-    let pos = maxLen;
-    while (pos < line.length) {
-        result += "\r\n " + line.substring(pos, pos + maxLen - 1);
-        pos += maxLen - 1;
+    const encoder = new TextEncoder();
+    const maxOctets = 75;
+    if (encoder.encode(line).length <= maxOctets) return line;
+    const out = [];
+    let current = "";
+    let octets = 0;
+    for (const ch of line) {
+        const len = encoder.encode(ch).length;
+        if (octets + len > maxOctets && current) {
+            out.push(current);
+            current = " " + ch;
+            octets = 1 + len;
+        } else {
+            current += ch;
+            octets += len;
+        }
     }
-    return result;
+    if (current) out.push(current);
+    return out.join("\r\n");
 }
 
-function addHoursToTime(timeStr, hours) {
-    if (!timeStr) return null;
-    const [h, m] = timeStr.split(":").map(Number);
-    const newH = (h + hours) % 24;
-    return `${String(newH).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+function formatSummaryTitle(event) {
+    const cancelled = event.status === "cancelled";
+    const base = event.title || "";
+    const withCancel = cancelled && !base.toUpperCase().startsWith("[CANCELLED]")
+        ? `[CANCELLED] ${base}`
+        : base;
+    return event.tentative ? `${withCancel} (tentative)` : withCancel;
 }
 
 function generateICS(event) {
-    const escapeICS = (s) => !s ? "" : s
-        .replace(/\r/g, "")
+    const escapeICS = (s) => !s ? "" : String(s)
+        .replace(/[\r\u0085\u2028\u2029]/g, "\n")
         .replace(/\\/g, "\\\\")
         .replace(/;/g, "\\;")
         .replace(/,/g, "\\,")
         .replace(/\n/g, "\\n");
 
-    const dateOnly = !event.startTime;
+    const resolvedEnd = resolveEndDateTime(event);
+    const dateOnly = !event.startTime || (resolvedEnd && resolvedEnd.allDay);
     const lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
@@ -377,32 +453,32 @@ function generateICS(event) {
 
     if (dateOnly) {
         const d = event.date.replace(/-/g, "");
-        const endRaw = event.endDate || event.date;
-        const endDate = new Date(endRaw + "T12:00:00");
-        endDate.setDate(endDate.getDate() + 1);
-        const dEnd = endDate.toISOString().split("T")[0].replace(/-/g, "");
+        const dEnd = (resolvedEnd ? resolvedEnd.endDate : addCalendarDays(event.endDate || event.date, 1)).replace(/-/g, "");
         lines.push(`DTSTART;VALUE=DATE:${d}`);
         lines.push(`DTEND;VALUE=DATE:${dEnd}`);
     } else {
         const fmt = (date, time) => date.replace(/-/g, "") + "T" + (time ? time.replace(":", "") + "00" : "000000");
-        const endTime = event.endTime || addHoursToTime(event.startTime, 2) || event.startTime;
-        lines.push(`DTSTART:${fmt(event.date, event.startTime)}`);
-        lines.push(`DTEND:${fmt(event.endDate || event.date, endTime)}`);
+        lines.push(`DTSTART;TZID=${RICHMOND_TZ}:${fmt(event.date, event.startTime)}`);
+        lines.push(`DTEND;TZID=${RICHMOND_TZ}:${fmt(resolvedEnd.endDate, resolvedEnd.endTime)}`);
+    }
+
+    if (event.status === "cancelled") {
+        lines.push("STATUS:CANCELLED");
     }
 
     const location = event.address ? `${event.location}, ${event.address}` : event.location;
+    const url = safeHref(event.url);
     const description = [
         event.tentative ? "[Tentative date — confirm with venue]" : "",
         event.description,
         event.cost ? `Cost: ${event.cost}` : "",
-        event.url ? `Info: ${event.url}` : ""
-    ].filter(Boolean).join("\\n\\n");
+        url ? `Info: ${url}` : ""
+    ].filter(Boolean).join("\n\n");
 
-    lines.push(foldICSLine(`SUMMARY:${escapeICS(event.title)}${event.tentative ? " (tentative)" : ""}`));
+    lines.push(foldICSLine(`SUMMARY:${escapeICS(formatSummaryTitle(event))}`));
     if (location) lines.push(foldICSLine(`LOCATION:${escapeICS(location)}`));
     if (description) lines.push(foldICSLine(`DESCRIPTION:${escapeICS(description)}`));
-    const url = safeHref(event.url);
-    if (url) lines.push(`URL:${url}`);
+    if (url) lines.push(foldICSLine(`URL:${url}`));
     lines.push("END:VEVENT", "END:VCALENDAR");
 
     return lines.join("\r\n");
@@ -415,31 +491,30 @@ function getGoogleCalendarUrl(event) {
         return d + "T" + t;
     };
 
+    const resolvedEnd = resolveEndDateTime(event);
     let start, end;
-    if (event.startTime) {
+    if (event.startTime && resolvedEnd && !resolvedEnd.allDay) {
         start = formatGoogleDate(event.date, event.startTime);
-        const endTime = event.endTime || addHoursToTime(event.startTime, 2) || event.startTime;
-        end = formatGoogleDate(event.endDate || event.date, endTime);
+        end = formatGoogleDate(resolvedEnd.endDate, resolvedEnd.endTime);
     } else {
         start = event.date.replace(/-/g, "");
-        const endRaw = event.endDate || event.date;
-        const endDate = new Date(endRaw + "T12:00:00");
-        endDate.setDate(endDate.getDate() + 1);
-        end = endDate.toISOString().split("T")[0].replace(/-/g, "");
+        end = (resolvedEnd ? resolvedEnd.endDate : addCalendarDays(event.endDate || event.date, 1)).replace(/-/g, "");
     }
 
     const location = event.address ? `${event.location}, ${event.address}` : event.location;
+    const url = safeHref(event.url);
     const details = [
         event.tentative ? "[Tentative date — confirm with venue]" : "",
         event.description,
         event.cost ? `Cost: ${event.cost}` : "",
-        event.url ? `Info: ${event.url}` : ""
+        url ? `Info: ${url}` : ""
     ].filter(Boolean).join("\n\n");
 
     const params = new URLSearchParams({
         action: "TEMPLATE",
-        text: event.title + (event.tentative ? " (tentative)" : ""),
+        text: formatSummaryTitle(event),
         dates: `${start}/${end}`,
+        ctz: RICHMOND_TZ,
         location: location || "",
         details
     });

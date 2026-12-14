@@ -13,7 +13,7 @@ A static site aggregating burlesque shows in Richmond, VA.
 3. The site reads the JSON and renders a filterable list + calendar view.
 4. `scripts/generate_ics.py` regenerates `site/data/calendar.ics` for calendar subscriptions.
 5. `scripts/generate_rss.py` regenerates `site/data/feed.xml` (RSS 2.0) for feed readers.
-6. `scripts/scrape.py` calls Claude CLI + Playwright to pull events from each source in `scripts/sources.json`, then merges results with `events.json` (tentative `[TBD]` entries are promoted to confirmed when a scraped event covers the same source + month).
+6. `scripts/run_pipeline.py` (and manual `scripts/scrape.py`) calls Claude CLI + `agent-browser` via the shared `rva_calendar_core` package to pull events from each source in `scripts/sources.json`, then merges results with `events.json` (active tentative `[TBD]` entries are promoted when a covered source returns a confirmed show in the same month).
 
 ## Event statuses
 
@@ -75,7 +75,7 @@ Two launchd jobs keep the calendar fresh without manual intervention:
 | `com.rva-burlesque.update` | Tuesday & Friday at 8:00 AM | `scripts/update.sh` |
 | `com.rva-burlesque.discover` | Monday at 9:00 AM (with biweekly guard) | `scripts/discover-sources.sh` |
 
-`update.sh` runs `scrape.py` against every source in `scripts/sources.json` (one Claude CLI call per source, with Playwright MCP for dynamic pages), merges results into `events.json`, regenerates the ICS + RSS feeds, and commits + pushes if anything changed.
+`update.sh` runs `scripts/run_pipeline.py` in one locked atomic run via `rva_calendar_core` (scraping stale sources with Claude CLI + `agent-browser`, merging, geocoding `venues.json`, and regenerating `events.json`, `calendar.ics`, `feed.xml`, and `health.json`), then commits and pushes `site/data/` if anything changed.
 
 `discover-sources.sh` asks Claude to find venues and troupes we're not yet tracking, and appends any findings to `sources.json`. It's scheduled weekly but skips itself unless 12+ days have passed since the last run.
 

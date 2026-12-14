@@ -4,13 +4,13 @@
 Calls each source listed in scripts/sources.json via Claude + agent-browser,
 merges the results into the current site/data/events.json (promoting
 tentative entries when a scraped event covers the same source + month),
-and writes the result. The scheduled job uses run_pipeline.py instead.
+and publishes atomically under PipelineLock.
 
 Usage:
     python3 scrape.py                    # normal run with caching
     python3 scrape.py --force            # ignore cache
     python3 scrape.py --stats            # show cache stats
-    python3 scrape.py --clear-cache      # clear all cached source data
+    python3 scrape.py --clear-cache      # clear all cached source data (locked)
     python3 scrape.py -o path/events.json
     python3 scrape.py -s gallery5,ember  # only specific sources
 """
@@ -23,15 +23,31 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from calendar_config import CONFIG
-from rva_calendar_core import build_source_allowed_domains, validate_events
-from rva_calendar_core.cache import atomic_write_json, read_json
+from rva_calendar_core import (
+    build_source_allowed_domains, clear_cache, run_pipeline, validate_events,
+)
+from rva_calendar_core.cache import (
+    DEFAULT_TTL_HOURS, ScraperCache, atomic_write_batch, dump_json, read_json,
+)
+from rva_calendar_core.geocode import Geocoder
+from rva_calendar_core.lock import PipelineLock
 
-from scrapers import get_cache, merge_events, scrape_sources, summarize_merge
+from scrapers import merge_events, scrape_sources, summarize_merge
+from scrapers.claude_scraper import driver
 
 DEFAULT_DATA_FILE = CONFIG.data_dir / "events.json"
 
 
-def main():
+def _parse_sources(raw: str | None) -> list[str] | None:
+    if raw is None:
+        return None
+    selected = [s.strip() for s in raw.split(",") if s.strip()]
+    if not selected:
+        raise ValueError("--sources requires at least one source id")
+    return selected
+
+
+def main(argv=None, *, config=None, scrape=None, now_utc=None, geocoder=None) -> int:
     parser = argparse.ArgumentParser(description="Scrape RVA burlesque events")
     parser.add_argument("--force", action="store_true", help="Force refresh, ignore cache")
     parser.add_argument("--stats", action="store_true", help="Show cache statistics")
@@ -44,11 +60,15 @@ def main():
         type=str,
         help="Existing events file to merge into (default: site/data/events.json, even when -o differs)",
     )
-    args = parser.parse_args()
+    parser.add_argument("--allow-regression", action="store_true",
+                        help="Allow an active-event count drop over 50%%")
+    args = parser.parse_args(argv)
 
-    cache = get_cache()
+    cfg = config or CONFIG
+    live_events_path = cfg.data_dir / "events.json"
 
     if args.stats:
+        cache = ScraperCache(cfg.cache_dir / "scraper_cache.json")
         stats = cache.get_stats()
         print("Cache Statistics:")
         print(f"  Total sources cached: {stats['total_sources']}")
@@ -58,42 +78,114 @@ def main():
         return 0
 
     if args.clear_cache:
-        cache.invalidate_all()
+        clear_cache(cfg)
         print("Cache cleared")
         return 0
 
-    sources = [s.strip() for s in args.sources.split(",")] if args.sources else None
-    scraped, covered = scrape_sources(force_refresh=args.force, sources=sources)
+    all_sources = read_json(cfg.sources_path, [])
+    if not isinstance(all_sources, list):
+        print(f"ERROR: {cfg.sources_path} is not a JSON list of sources", file=sys.stderr)
+        return 1
 
-    output_path = Path(args.output) if args.output else DEFAULT_DATA_FILE
+    try:
+        selected = _parse_sources(args.sources)
+        if selected is not None:
+            unknown = sorted(set(selected) - {s["id"] for s in all_sources})
+            if unknown:
+                raise ValueError(f"unknown source id(s): {', '.join(unknown)}")
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
 
-    if args.no_merge:
-        merged = scraped
-    else:
-        # Merge against the live data file, not the output path, so writing to a
-        # new file cannot turn a partial scrape into the whole calendar.
-        merge_path = Path(args.merge_from) if args.merge_from else DEFAULT_DATA_FILE
-        existing = read_json(merge_path, {}).get("events", [])
-        merged = merge_events(existing, scraped, covered)
+    output_path = Path(args.output) if args.output else live_events_path
+    targets_live = output_path.resolve() == live_events_path.resolve()
+    scraper = scrape or driver.scrape
+    now = now_utc or datetime.now(timezone.utc)
+
+    # Default live publication goes through the locked atomic pipeline so
+    # events.json, calendar.ics, feed.xml, health.json, venues.json and cache
+    # can never drift from a scheduled run.
+    if targets_live and not args.no_merge and not args.merge_from:
+        geo = Geocoder() if geocoder is None else geocoder
+        result = run_pipeline(
+            cfg,
+            all_sources,
+            scraper,
+            now_utc=now,
+            geocoder=geo,
+            force=args.force,
+            allow_regression=args.allow_regression,
+            only_sources=selected,
+        )
+        for entry in result.sources:
+            detail = f" ({entry['error']})" if entry.get("error") else ""
+            print(f"  [{entry['id']}] {entry['status']}: {entry['eventCount']} events{detail}")
+        if not result.ok:
+            print(f"ERROR: not writing: {'; '.join(result.errors)}", file=sys.stderr)
+            return 1
+        print(f"Wrote {len(result.events)} events to {output_path}")
+        return 0
+
+    # Custom output / --no-merge / --merge-from still serializes cache & live
+    # writes under PipelineLock and enforces the active-window regression guard
+    # whenever writing to the live events.json destination.
+    with PipelineLock(cfg.cache_dir / "pipeline.lock") as lock:
+        ttls = {s["id"]: s.get("cacheTtlHours", DEFAULT_TTL_HOURS) for s in all_sources}
+        cache = ScraperCache(cfg.cache_dir / "scraper_cache.json", ttls=ttls, autosave=False)
+        scraped, covered = scrape_sources(
+            force_refresh=args.force,
+            sources=selected,
+            scrape=scraper,
+            config=cfg,
+            cache=cache,
+            now_utc=now,
+        )
+
+        live_existing = read_json(live_events_path, {}).get("events", [])
+        if args.no_merge:
+            merged = scraped
+            existing_for_guard = live_existing if targets_live else None
+        else:
+            merge_path = Path(args.merge_from) if args.merge_from else live_events_path
+            existing = read_json(merge_path, {}).get("events", [])
+            merged = merge_events(existing, scraped, covered, now_utc=now)
+            existing_for_guard = live_existing if targets_live else existing
+
+        domains = build_source_allowed_domains(all_sources)
         result = validate_events(
-            merged, CONFIG.profile, previous_events=existing, allow_empty=True,
-            source_allowed_domains=build_source_allowed_domains(read_json(CONFIG.sources_path, [])))
+            merged,
+            cfg.profile,
+            previous_events=existing_for_guard,
+            allow_empty=True,
+            allow_regression=args.allow_regression,
+            source_allowed_domains=domains,
+            now_utc=now,
+            compare_projected=True,
+        )
         if not result.ok:
             print(f"ERROR: not writing: {'; '.join(result.errors)}", file=sys.stderr)
             return 1
         for row in result.quarantined:
             print(f"Quarantined: {'; '.join(row['errors'])}", file=sys.stderr)
         merged = result.events
-        diff = summarize_merge(existing, merged)
-        print(
-            f"\nMerge: before={diff['before_count']} after={diff['after_count']} "
-            f"added={diff['added']} removed={diff['removed']}"
-        )
 
-    atomic_write_json(output_path, {
-        "lastUpdated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "events": merged,
-    })
+        if not args.no_merge:
+            diff = summarize_merge(existing, merged)
+            print(
+                f"\nMerge: before={diff['before_count']} after={diff['after_count']} "
+                f"added={diff['added']} removed={diff['removed']}"
+            )
+
+        payload = {
+            "lastUpdated": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "events": merged,
+        }
+        batch = {
+            output_path: dump_json(payload),
+            cache.path: cache.dumps(),
+        }
+        lock.run_fenced(lambda: atomic_write_batch(batch))
+
     print(f"Wrote {len(merged)} events to {output_path}")
     return 0
 

@@ -1,12 +1,12 @@
 import json
-import re
+import os
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 from dataclasses import replace
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -81,6 +81,18 @@ class MergeTests(unittest.TestCase):
         merged = merge_events(existing, [event(title="Announced")], now_utc=NOW)
         self.assertEqual([row["title"] for row in merged], ["Announced"])
 
+    def test_ended_tentative_and_uncovered_fallback_survive(self):
+        ended_tentative = event(title="Past Guess", status="tentative", tentative=True, date="2026-12-01")
+        merged = merge_events([ended_tentative], [event(title="Announced")], now_utc=NOW)
+        self.assertEqual([row["title"] for row in merged], ["Past Guess", "Announced"])
+
+        upcoming_tentative = event(title="Future Guess", status="tentative", tentative=True, date="2026-12-26")
+        fallback_merged = merge_events(
+            [upcoming_tentative], [event(title="Cached Show")],
+            covered_sources=set(), now_utc=NOW,
+        )
+        self.assertEqual([row["title"] for row in fallback_merged], ["Cached Show", "Future Guess"])
+
     def test_failed_source_is_not_covered(self):
         def fail(source):
             raise RuntimeError("blocked")
@@ -90,6 +102,10 @@ class MergeTests(unittest.TestCase):
             with patch("scrapers.get_cache", return_value=cache):
                 events, covered = scrape_sources(sources=["gallery5"], scrape=fail)
         self.assertEqual((events, covered), ([], set()))
+
+    def test_unknown_source_id_is_rejected(self):
+        with self.assertRaises(ValueError):
+            scrape_sources(sources=["does-not-exist"], scrape=lambda s: [])
 
 
 class LegacyCacheTests(unittest.TestCase):
@@ -153,6 +169,139 @@ class RegressionGuardTests(unittest.TestCase):
         self.assertTrue(result.ok, result.errors)
         self.assertTrue(changed)
 
+    def test_blocked_page_preserves_active_show_while_clean_empty_covers(self):
+        from rva_calendar_core.drivers.claude_browser import ClaudeBrowserDriver
+        from scrapers.claude_scraper import driver as burlesque_driver
+
+        ember_source = {"id": "ember", "url": "https://embermusichall.com/events", "allowedDomains": []}
+        two_sources = [*SOURCES, ember_source]
+        g5 = event(title="Gallery5 Show", date="2026-12-19")
+        ember = event(
+            source="ember", sourceUrl="https://embermusichall.com/events",
+            title="Ember Show", date="2026-12-20", location="Ember",
+            address="309 E Broad St, Richmond, VA 23219", url="https://embermusichall.com/e/1",
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            cfg = replace(CONFIG, root=Path(directory))
+            cfg.data_dir.mkdir(parents=True)
+            r1 = run_pipeline(
+                cfg, two_sources,
+                lambda s: [g5] if s["id"] == "gallery5" else [ember],
+                now_utc=NOW, force=True,
+            )
+            self.assertTrue(r1.ok)
+
+            def blocked_runner(argv, **_):
+                if argv[0] == "agent-browser":
+                    return subprocess.CompletedProcess(argv, 0, "", "")
+                prompt = argv[argv.index("-p") + 1]
+                if "gallery5arts.org" in prompt:
+                    return subprocess.CompletedProcess(
+                        argv, 0, '{"blocked": true, "reason": "bot check"}', "")
+                return subprocess.CompletedProcess(argv, 0, json.dumps([ember]), "")
+
+            d1 = ClaudeBrowserDriver(
+                runner=blocked_runner, which=lambda _: None,
+                prompt_template=burlesque_driver.prompt_template)
+            r2 = run_pipeline(cfg, two_sources, d1.scrape, now_utc=NOW + timedelta(days=2), force=True)
+            self.assertTrue(r2.ok)
+            g5_health = next(s for s in r2.sources if s["id"] == "gallery5")
+            self.assertEqual(g5_health["status"], "cached-fallback")
+            self.assertEqual(sorted(e["title"] for e in r2.events), ["Ember Show", "Gallery5 Show"])
+
+            def empty_runner(argv, **_):
+                if argv[0] == "agent-browser":
+                    return subprocess.CompletedProcess(argv, 0, "", "")
+                prompt = argv[argv.index("-p") + 1]
+                if "gallery5arts.org" in prompt:
+                    return subprocess.CompletedProcess(argv, 0, "[]", "")
+                return subprocess.CompletedProcess(argv, 0, json.dumps([ember]), "")
+
+            d2 = ClaudeBrowserDriver(
+                runner=empty_runner, which=lambda _: None,
+                prompt_template=burlesque_driver.prompt_template)
+            r3 = run_pipeline(cfg, two_sources, d2.scrape, now_utc=NOW + timedelta(days=3), force=True)
+            self.assertTrue(r3.ok)
+            g5_health3 = next(s for s in r3.sources if s["id"] == "gallery5")
+            self.assertEqual(g5_health3["status"], "empty")
+            self.assertEqual([e["title"] for e in r3.events], ["Ember Show"])
+
+    def test_manual_scrape_unknown_id_live_guard_and_pipeline_lock(self):
+        import scrape as scrape_mod
+        from rva_calendar_core.lock import PipelineLock
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "site" / "data").mkdir(parents=True)
+            (root / "scripts").mkdir(parents=True)
+            (root / "scripts" / "sources.json").write_text(json.dumps(SOURCES), encoding="utf-8")
+            cfg = replace(CONFIG, root=root)
+            live = cfg.data_dir / "events.json"
+            four = [event(title=f"Show {d}", date=f"2026-12-2{d}") for d in (0, 1, 2, 3)]
+            live.write_text(json.dumps({"lastUpdated": "2026-12-14T12:00:00Z", "events": four}), encoding="utf-8")
+            before = live.read_bytes()
+
+            # Unknown source ID with --no-merge exits 1 and never touches live events.json
+            rc = scrape_mod.main(
+                ["-s", "does-not-exist", "--no-merge"], config=cfg, now_utc=NOW, geocoder=False,
+                scrape=lambda s: [],
+            )
+            self.assertEqual(rc, 1)
+            self.assertEqual(live.read_bytes(), before)
+
+            # --no-merge targeting live events.json still enforces the active regression guard
+            rc2 = scrape_mod.main(
+                ["--no-merge"], config=cfg, now_utc=NOW, geocoder=False, scrape=lambda s: [four[0]],
+            )
+            self.assertEqual(rc2, 1)
+            self.assertEqual(live.read_bytes(), before)
+
+            # Manual scrape and --clear-cache cannot race a scheduled PipelineLock owner
+            with PipelineLock(cfg.cache_dir / "pipeline.lock"):
+                with self.assertRaises(RuntimeError):
+                    scrape_mod.main(["--force"], config=cfg, now_utc=NOW, geocoder=False, scrape=lambda s: four)
+                with self.assertRaises(RuntimeError):
+                    scrape_mod.main(["--clear-cache"], config=cfg)
+
+            # Default live manual scrape publishes events.json and calendar.ics together
+            rc3 = scrape_mod.main(
+                ["--force"], config=cfg, now_utc=NOW, geocoder=False, scrape=lambda s: four,
+            )
+            self.assertEqual(rc3, 0)
+            self.assertTrue((cfg.data_dir / "calendar.ics").exists())
+            self.assertIn("Show 1", (cfg.data_dir / "calendar.ics").read_text(encoding="utf-8"))
+
+    def test_update_sh_rejected_overlap_does_not_close_browser(self):
+        from rva_calendar_core.lock import PipelineLock
+        import rva_calendar_core
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            shutil.copytree(ROOT / "scripts", root / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
+            (root / "site" / "data").mkdir(parents=True)
+            (root / "site" / "data" / "events.json").write_text(json.dumps({"events": []}), encoding="utf-8")
+            stub_bin = root / "bin"
+            stub_bin.mkdir()
+            browser_log = root / "browser.log"
+            stub_browser = stub_bin / "agent-browser"
+            stub_browser.write_text(f"#!/bin/bash\necho \"$@\" >> {str(browser_log)!r}\n", encoding="utf-8")
+            stub_browser.chmod(0o755)
+            stub_notify = root / "scripts" / "notify.sh"
+            stub_notify.write_text("notify() { :; }\nnotify_error() { :; }\n", encoding="utf-8")
+
+            env = {
+                **os.environ,
+                "PATH": f"{stub_bin}:{os.environ.get('PATH', '')}",
+                "RVA_CALENDAR_CORE_PATH": str(Path(rva_calendar_core.__file__).resolve().parents[1]),
+            }
+            with PipelineLock(root / ".cache" / "pipeline.lock"):
+                proc = subprocess.run(
+                    ["bash", str(root / "scripts" / "update.sh")],
+                    cwd=root, env=env, capture_output=True, text=True, timeout=30,
+                )
+            self.assertNotEqual(proc.returncode, 0)
+            self.assertFalse(browser_log.exists(), "rejected updater must not call agent-browser close")
+
 
 class SiteSafetyTests(unittest.TestCase):
     app = (ROOT / "site" / "app.js").read_text(encoding="utf-8")
@@ -166,9 +315,80 @@ class SiteSafetyTests(unittest.TestCase):
         for text in (self.app, self.page):
             self.assertNotRegex(text, r"innerHTML|outerHTML|insertAdjacentHTML|\son\w+=\"|window\.open")
 
-    def test_event_urls_only_reach_links_through_safe_href(self):
-        self.assertNotRegex(self.app, r"\.href\s*=\s*(event|ev|e)\.|href:\s*(event|ev|e)\.")
-        self.assertIn('parsed.protocol === "http:" || parsed.protocol === "https:"', self.app)
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_external_link_and_card_exports_in_node(self):
+        probe = r"""
+const fs = require('fs');
+const vm = require('vm');
+const noop = () => {};
+class FakeNode {
+    constructor(tag) {
+        this.tag = tag; this.children = []; this.className = '';
+        this.style = {}; this.attrs = {}; this.value = 'all'; this.textContent = '';
+        this.classList = { add: noop, remove: noop, toggle: noop, contains: () => false };
+    }
+    append(...nodes) { this.children.push(...nodes); }
+    replaceChildren(...nodes) { this.children = nodes; }
+    setAttribute(k, v) { this.attrs[k] = v; }
+    addEventListener() {}
+}
+const ctx = {
+    URL, URLSearchParams, Blob, TextEncoder, Intl, Date, console,
+    document: {
+        getElementById: () => new FakeNode('div'),
+        createElement: tag => new FakeNode(tag),
+        querySelectorAll: () => [],
+        addEventListener: noop,
+    },
+    window: { location: { pathname: '/', origin: 'https://example.org' } },
+    navigator: {},
+    localStorage: { getItem: () => null, setItem: noop },
+    fetch: () => new Promise(() => {}),
+};
+vm.runInNewContext(fs.readFileSync(process.argv[1], 'utf8'), ctx);
+const rejected = ['javascript:alert(1)', 'data:text/html,x', '//evil.example/x', ''].map(u => {
+    const n = ctx.externalLink(u, 'cls', 'Label');
+    return { tag: n.tag, href: n.href ?? null };
+});
+const accepted = ['https://gallery5arts.org/show', 'http://example.com/a'].map(u => {
+    const n = ctx.externalLink(u, 'cls', 'Label');
+    return { tag: n.tag, href: n.href, target: n.target, rel: n.rel };
+});
+const overnight = {
+    source: 'gallery5', title: 'é'.repeat(66) + '🎭',
+    date: '2027-01-01', startTime: '23:00', endTime: '01:00',
+    status: 'cancelled', location: 'Gallery5', address: '200 W Marshall St',
+    url: 'https://gallery5arts.org/e',
+};
+const ics = ctx.generateICS(overnight);
+const gcal = ctx.getGoogleCalendarUrl(overnight);
+const lines = ics.split('\r\n');
+const maxOctets = Math.max(...lines.map(l => Buffer.byteLength(l, 'utf8')));
+const hasLoneSurrogate = lines.some(l => /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/.test(l));
+const activeAt0015ET = ctx.isEventActive(overnight, Date.parse('2027-01-02T05:15:00Z'));
+const endedAt0105ET = ctx.isEventActive(overnight, Date.parse('2027-01-02T06:05:00Z'));
+console.log(JSON.stringify({ rejected, accepted, ics, gcal, maxOctets, hasLoneSurrogate, activeAt0015ET, endedAt0105ET }));
+"""
+        proc = subprocess.run(
+            ["node", "-e", probe, str(ROOT / "site" / "app.js")],
+            capture_output=True, text=True, check=True, timeout=30,
+        )
+        out = json.loads(proc.stdout)
+        for item in out["rejected"]:
+            self.assertEqual(item["tag"], "span")
+            self.assertIsNone(item["href"])
+        for item in out["accepted"]:
+            self.assertEqual((item["tag"], item["target"], item["rel"]), ("a", "_blank", "noopener noreferrer"))
+            self.assertTrue(item["href"].startswith(("http://", "https://")))
+        self.assertIn("DTSTART;TZID=America/New_York:20270101T230000", out["ics"])
+        self.assertIn("DTEND;TZID=America/New_York:20270102T010000", out["ics"])
+        self.assertIn("STATUS:CANCELLED", out["ics"])
+        self.assertIn("[CANCELLED]", out["ics"])
+        self.assertIn("dates=20270101T230000%2F20270102T010000", out["gcal"])
+        self.assertLessEqual(out["maxOctets"], 75)
+        self.assertFalse(out["hasLoneSurrogate"])
+        self.assertTrue(out["activeAt0015ET"])
+        self.assertFalse(out["endedAt0105ET"])
 
     def test_new_tab_links_set_rel(self):
         for text in (self.app, self.page):

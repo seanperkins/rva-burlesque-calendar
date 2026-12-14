@@ -19,12 +19,6 @@ DATA_FILES=(
 # shellcheck disable=SC1091
 source "$SCRIPT_DIR/notify.sh"
 
-cleanup() {
-    # Scraper subprocesses leave the agent-browser daemon + headless Chromium running
-    command -v agent-browser >/dev/null 2>&1 && agent-browser close >/dev/null 2>&1 || true
-}
-trap cleanup EXIT
-
 mkdir -p "$(dirname "$LOG_FILE")"
 cd "$PROJECT_DIR"
 

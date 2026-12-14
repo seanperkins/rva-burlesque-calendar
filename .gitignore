@@ -7,12 +7,9 @@ node_modules/
 .cache/
 .claude/settings.local.json
 logs/
-.cache/
-.update.lock
 .discover.lock
 .last-discover
 *.tmp
-.rva-tmp-*
 
 # Ad-hoc scrape outputs dumped in the repo root
 /*_events.json
