@@ -271,6 +271,68 @@ class RegressionGuardTests(unittest.TestCase):
             self.assertTrue((cfg.data_dir / "calendar.ics").exists())
             self.assertIn("Show 1", (cfg.data_dir / "calendar.ics").read_text(encoding="utf-8"))
 
+            # Successful --force --no-merge targeting live events.json also updates calendar.ics & feed.xml
+            updated_four = [{**four[0], "title": "Second"}, *four[1:]]
+            rc4 = scrape_mod.main(
+                ["--force", "--no-merge"], config=cfg, now_utc=NOW + timedelta(hours=1),
+                geocoder=False, scrape=lambda s: updated_four,
+            )
+            self.assertEqual(rc4, 0)
+            self.assertIn("Second", (cfg.data_dir / "calendar.ics").read_text(encoding="utf-8"))
+            self.assertIn("Second", (cfg.data_dir / "feed.xml").read_text(encoding="utf-8"))
+            self.assertNotIn("Show 0", (cfg.data_dir / "calendar.ics").read_text(encoding="utf-8"))
+
+            # --stats uses configured source TTLs (e.g., 72h for gallery5, not default 168h)
+            (root / "scripts" / "sources.json").write_text(
+                json.dumps([{**SOURCES[0], "cacheTtlHours": 72}]), encoding="utf-8")
+            old_ts = (datetime.now(timezone.utc) - timedelta(hours=96)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            cache_path = cfg.cache_dir / "scraper_cache.json"
+            cache_obj = json.loads(cache_path.read_text(encoding="utf-8"))
+            cache_obj["gallery5"]["scraped_at"] = old_ts
+            cache_path.write_text(json.dumps(cache_obj), encoding="utf-8")
+            import io
+            from contextlib import redirect_stdout
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                self.assertEqual(scrape_mod.main(["--stats"], config=cfg), 0)
+            self.assertIn("EXPIRED", buf.getvalue())
+
+    def test_targeted_refresh_does_not_resurrect_emptied_source(self):
+        import scrape as scrape_mod
+
+        ember_source = {"id": "ember", "url": "https://embermusichall.com/events", "allowedDomains": []}
+        two_sources = [*SOURCES, ember_source]
+        g5 = event(title="Gallery5 Show", date="2026-12-19")
+        g5_2 = event(title="Gallery5 Show 2", date="2026-12-21")
+        ember = event(
+            source="ember", sourceUrl="https://embermusichall.com/events",
+            title="Ember Show", date="2026-12-20", location="Ember",
+            address="309 E Broad St, Richmond, VA 23219", url="https://embermusichall.com/e/1",
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "site" / "data").mkdir(parents=True)
+            (root / "scripts").mkdir(parents=True)
+            (root / "scripts" / "sources.json").write_text(json.dumps(two_sources), encoding="utf-8")
+            cfg = replace(CONFIG, root=root)
+            self.assertEqual(scrape_mod.main(
+                ["--force"], config=cfg, now_utc=NOW, geocoder=False,
+                scrape=lambda s: [g5, g5_2] if s["id"] == "gallery5" else [ember],
+            ), 0)
+            self.assertEqual(scrape_mod.main(
+                ["--force", "-s", "ember"], config=cfg, now_utc=NOW + timedelta(days=1),
+                geocoder=False, scrape=lambda s: [],
+            ), 0)
+            self.assertEqual(scrape_mod.main(
+                ["--force", "-s", "gallery5"], config=cfg, now_utc=NOW + timedelta(days=2),
+                geocoder=False, scrape=lambda s: [g5, g5_2],
+            ), 0)
+            published = json.loads((cfg.data_dir / "events.json").read_text(encoding="utf-8"))["events"]
+            self.assertEqual([e for e in published if e["source"] == "ember"], [])
+            health = json.loads((cfg.data_dir / "health.json").read_text(encoding="utf-8"))
+            ember_h = next(s for s in health["sources"] if s["id"] == "ember")
+            self.assertEqual((ember_h["status"], ember_h["eventCount"]), ("empty", 0))
+
     def test_update_sh_rejected_overlap_does_not_close_browser(self):
         from rva_calendar_core.lock import PipelineLock
         import rva_calendar_core
@@ -358,16 +420,34 @@ const overnight = {
     source: 'gallery5', title: 'é'.repeat(66) + '🎭',
     date: '2027-01-01', startTime: '23:00', endTime: '01:00',
     status: 'cancelled', location: 'Gallery5', address: '200 W Marshall St',
-    url: 'https://gallery5arts.org/e',
+    url: 'https://gallery5arts.org/' + 'a'.repeat(90),
 };
+const sameDayEndOvernight = { ...overnight, endDate: '2027-01-01' };
+const spring = { ...overnight, status: 'confirmed', date: '2027-03-14', startTime: '01:30', endTime: null };
+const fall = { ...overnight, status: 'confirmed', date: '2027-11-07', startTime: '00:30', endTime: null };
+const exactEnd = { ...overnight, status: 'confirmed', date: '2027-01-01', startTime: '20:00', endTime: null };
+const multiDay = { ...overnight, status: 'confirmed', date: '2027-01-01', startTime: '10:00', endDate: '2027-01-02', endTime: null };
 const ics = ctx.generateICS(overnight);
 const gcal = ctx.getGoogleCalendarUrl(overnight);
 const lines = ics.split('\r\n');
 const maxOctets = Math.max(...lines.map(l => Buffer.byteLength(l, 'utf8')));
 const hasLoneSurrogate = lines.some(l => /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/.test(l));
-const activeAt0015ET = ctx.isEventActive(overnight, Date.parse('2027-01-02T05:15:00Z'));
-const endedAt0105ET = ctx.isEventActive(overnight, Date.parse('2027-01-02T06:05:00Z'));
-console.log(JSON.stringify({ rejected, accepted, ics, gcal, maxOctets, hasLoneSurrogate, activeAt0015ET, endedAt0105ET }));
+console.log(JSON.stringify({
+    rejected, accepted, ics, gcal, maxOctets, hasLoneSurrogate,
+    activeAt0015ET: ctx.isEventActive(overnight, Date.parse('2027-01-02T05:15:00Z')),
+    endedAt0105ET: ctx.isEventActive(overnight, Date.parse('2027-01-02T06:05:00Z')),
+    exactEndInclusive: ctx.isEventActive(exactEnd, Date.parse('2027-01-02T03:00:00Z')),
+    springActiveAt0800Z: ctx.isEventActive(spring, Date.parse('2027-03-14T08:00:00Z')),
+    fallEndedAt0645Z: ctx.isEventActive(fall, Date.parse('2027-11-07T06:45:00Z')),
+    fallInclusiveAt0630Z: ctx.isEventActive(fall, Date.parse('2027-11-07T06:30:00Z')),
+    icsSameDay: ctx.generateICS(sameDayEndOvernight),
+    gcalSameDay: ctx.getGoogleCalendarUrl(sameDayEndOvernight),
+    icsSpring: ctx.generateICS(spring),
+    gcalSpring: ctx.getGoogleCalendarUrl(spring),
+    icsFall: ctx.generateICS(fall),
+    gcalFall: ctx.getGoogleCalendarUrl(fall),
+    icsMultiDay: ctx.generateICS(multiDay),
+}));
 """
         proc = subprocess.run(
             ["node", "-e", probe, str(ROOT / "site" / "app.js")],
@@ -384,11 +464,22 @@ console.log(JSON.stringify({ rejected, accepted, ics, gcal, maxOctets, hasLoneSu
         self.assertIn("DTEND;TZID=America/New_York:20270102T010000", out["ics"])
         self.assertIn("STATUS:CANCELLED", out["ics"])
         self.assertIn("[CANCELLED]", out["ics"])
-        self.assertIn("dates=20270101T230000%2F20270102T010000", out["gcal"])
+        self.assertIn("dates=20270102T040000Z%2F20270102T060000Z", out["gcal"])
+        self.assertIn("DTEND;TZID=America/New_York:20270102T010000", out["icsSameDay"])
+        self.assertIn("dates=20270102T040000Z%2F20270102T060000Z", out["gcalSameDay"])
+        self.assertIn("DTEND;TZID=America/New_York:20270314T043000", out["icsSpring"])
+        self.assertIn("dates=20270314T063000Z%2F20270314T083000Z", out["gcalSpring"])
+        self.assertIn("DTEND:20271107T063000Z", out["icsFall"])
+        self.assertIn("dates=20271107T043000Z%2F20271107T063000Z", out["gcalFall"])
+        self.assertIn("DTEND;TZID=America/New_York:20270102T235959", out["icsMultiDay"])
         self.assertLessEqual(out["maxOctets"], 75)
         self.assertFalse(out["hasLoneSurrogate"])
         self.assertTrue(out["activeAt0015ET"])
         self.assertFalse(out["endedAt0105ET"])
+        self.assertTrue(out["exactEndInclusive"])
+        self.assertTrue(out["springActiveAt0800Z"])
+        self.assertFalse(out["fallEndedAt0645Z"])
+        self.assertTrue(out["fallInclusiveAt0630Z"])
 
     def test_new_tab_links_set_rel(self):
         for text in (self.app, self.page):

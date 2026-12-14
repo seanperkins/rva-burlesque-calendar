@@ -24,12 +24,13 @@ from pathlib import Path
 
 from calendar_config import CONFIG
 from rva_calendar_core import (
-    build_source_allowed_domains, clear_cache, run_pipeline, validate_events,
+    build_source_allowed_domains, clear_cache, render_outputs, run_pipeline, validate_events,
 )
 from rva_calendar_core.cache import (
-    DEFAULT_TTL_HOURS, ScraperCache, atomic_write_batch, dump_json, read_json,
+    DEFAULT_TTL_HOURS, ScraperCache, atomic_write_batch, dump_json, load_uid_registry,
+    prune_uid_registry, read_json,
 )
-from rva_calendar_core.geocode import Geocoder
+from rva_calendar_core.geocode import Geocoder, compute_venues
 from rva_calendar_core.lock import PipelineLock
 
 from scrapers import merge_events, scrape_sources, summarize_merge
@@ -45,6 +46,10 @@ def _parse_sources(raw: str | None) -> list[str] | None:
     if not selected:
         raise ValueError("--sources requires at least one source id")
     return selected
+
+
+def _source_ttls(all_sources: list[dict]) -> dict[str, int]:
+    return {s["id"]: s.get("cacheTtlHours", DEFAULT_TTL_HOURS) for s in all_sources}
 
 
 def main(argv=None, *, config=None, scrape=None, now_utc=None, geocoder=None) -> int:
@@ -67,8 +72,14 @@ def main(argv=None, *, config=None, scrape=None, now_utc=None, geocoder=None) ->
     cfg = config or CONFIG
     live_events_path = cfg.data_dir / "events.json"
 
+    all_sources = read_json(cfg.sources_path, [])
+    if not isinstance(all_sources, list):
+        print(f"ERROR: {cfg.sources_path} is not a JSON list of sources", file=sys.stderr)
+        return 1
+    ttls = _source_ttls(all_sources)
+
     if args.stats:
-        cache = ScraperCache(cfg.cache_dir / "scraper_cache.json")
+        cache = ScraperCache(cfg.cache_dir / "scraper_cache.json", ttls=ttls)
         stats = cache.get_stats()
         print("Cache Statistics:")
         print(f"  Total sources cached: {stats['total_sources']}")
@@ -81,11 +92,6 @@ def main(argv=None, *, config=None, scrape=None, now_utc=None, geocoder=None) ->
         clear_cache(cfg)
         print("Cache cleared")
         return 0
-
-    all_sources = read_json(cfg.sources_path, [])
-    if not isinstance(all_sources, list):
-        print(f"ERROR: {cfg.sources_path} is not a JSON list of sources", file=sys.stderr)
-        return 1
 
     try:
         selected = _parse_sources(args.sources)
@@ -101,12 +107,9 @@ def main(argv=None, *, config=None, scrape=None, now_utc=None, geocoder=None) ->
     targets_live = output_path.resolve() == live_events_path.resolve()
     scraper = scrape or driver.scrape
     now = now_utc or datetime.now(timezone.utc)
+    geo = Geocoder() if geocoder is None else geocoder
 
-    # Default live publication goes through the locked atomic pipeline so
-    # events.json, calendar.ics, feed.xml, health.json, venues.json and cache
-    # can never drift from a scheduled run.
     if targets_live and not args.no_merge and not args.merge_from:
-        geo = Geocoder() if geocoder is None else geocoder
         result = run_pipeline(
             cfg,
             all_sources,
@@ -126,11 +129,7 @@ def main(argv=None, *, config=None, scrape=None, now_utc=None, geocoder=None) ->
         print(f"Wrote {len(result.events)} events to {output_path}")
         return 0
 
-    # Custom output / --no-merge / --merge-from still serializes cache & live
-    # writes under PipelineLock and enforces the active-window regression guard
-    # whenever writing to the live events.json destination.
     with PipelineLock(cfg.cache_dir / "pipeline.lock") as lock:
-        ttls = {s["id"]: s.get("cacheTtlHours", DEFAULT_TTL_HOURS) for s in all_sources}
         cache = ScraperCache(cfg.cache_dir / "scraper_cache.json", ttls=ttls, autosave=False)
         scraped, covered = scrape_sources(
             force_refresh=args.force,
@@ -180,10 +179,21 @@ def main(argv=None, *, config=None, scrape=None, now_utc=None, geocoder=None) ->
             "lastUpdated": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "events": merged,
         }
-        batch = {
+        batch: dict[Path, str] = {
             output_path: dump_json(payload),
             cache.path: cache.dumps(),
         }
+        if targets_live:
+            registry_path = cfg.cache_dir / "uid_registry.json"
+            outputs, registry = render_outputs(cfg, payload, load_uid_registry(registry_path), now)
+            for name, text in outputs.items():
+                batch[cfg.data_dir / name] = text
+            batch[registry_path] = dump_json(prune_uid_registry(registry, now), sort_keys=True)
+            if geo:
+                venues_path = cfg.data_dir / "venues.json"
+                venues, venues_changed = compute_venues(merged, venues_path, geo)
+                if venues_changed:
+                    batch[venues_path] = dump_json(venues, sort_keys=True)
         lock.run_fenced(lambda: atomic_write_batch(batch))
 
     print(f"Wrote {len(merged)} events to {output_path}")
