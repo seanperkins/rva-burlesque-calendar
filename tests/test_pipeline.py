@@ -625,7 +625,7 @@ console.log(JSON.stringify({
 
     def test_hub_cross_link(self):
         self.assertIn('class="hub-banner"', self.page)
-        self.assertIn('href="https://seanperkins.github.io/rva-arts-hub/?scenes=burlesque"', self.page)
+        self.assertIn('href="https://rva-arts-hub.netlify.app/?scenes=burlesque"', self.page)
 
 
 if __name__ == "__main__":
