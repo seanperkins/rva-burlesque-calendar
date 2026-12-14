@@ -25,10 +25,11 @@ __all__ = [
     "summarize_merge",
     "run_all_scrapers",
     "scrape_sources",
+    "scrape_sources_detailed",
 ]
 
 
-def scrape_sources(
+def scrape_sources_detailed(
     force_refresh: bool = False,
     sources: list[str] | None = None,
     scrape=driver.scrape,
@@ -36,11 +37,11 @@ def scrape_sources(
     config=CONFIG,
     cache: ScraperCache | None = None,
     now_utc: datetime | None = None,
-) -> tuple[list[dict], set[str]]:
-    """Return (events, covered source ids).
+) -> tuple[list[dict], set[str], dict[str, tuple]]:
+    """Return (events, covered source ids, per-source outcome dict).
 
-    A source is covered when its rows come from a successful scrape or a
-    still-valid cache entry; a failed source only contributes last-good rows.
+    Each outcome maps source_id -> (status, recorded_ts, error, quarantined_count),
+    matching ``rva_calendar_core.pipeline`` semantics independently of merged counts.
     """
     configs = read_json(config.sources_path, [])
     if sources is not None:
@@ -58,6 +59,7 @@ def scrape_sources(
 
     events: list[dict] = []
     covered: set[str] = set()
+    outcomes: dict[str, tuple] = {}
     needed = []
     for src in configs:
         # A forced run skips the entry but keeps it as the last-good fallback.
@@ -66,28 +68,61 @@ def scrape_sources(
             print(f"  [{src['id']}] cached ({len(entry.events)} events)")
             events.extend(entry.events)
             covered.add(src["id"])
+            outcomes[src["id"]] = ("ok" if entry.events else "empty", entry.scraped_at, None, 0)
         else:
             needed.append(src)
 
     urls = {c["id"]: c["url"] for c in needed}
     for run in run_sources(needed, scrape):
         error = run.error
+        quarantined = 0
         if error is None:
             result = validate_events(
                 run.events, config.profile, source_allowed_domains=domains,
                 allow_empty=True, now_utc=now)
+            quarantined = len(result.quarantined)
             error = "; ".join(result.errors) or None
         if error is None:
             active_cache.set(run.source_id, result.events, url=urls[run.source_id], now_utc=now)
             print(f"  [{run.source_id}] {len(result.events)} events")
             events.extend(result.events)
             covered.add(run.source_id)
+            ts = active_cache.cache[run.source_id].scraped_at
+            outcomes[run.source_id] = ("ok" if result.events else "empty", ts, None, quarantined)
             continue
         print(f"  [{run.source_id}] failed: {error}")
         entry = active_cache.cache.get(run.source_id)
+        recorded = entry.last_good_at if entry else None
+        fallback_status = "failed"
+        fallback_rows: list[dict] = []
         if entry:
-            events.extend(resolve_fallback(
-                entry.last_good_events, entry.last_good_at, now)[1])
+            fallback_status, fallback_rows = resolve_fallback(
+                entry.last_good_events, entry.last_good_at, now)
+            if fallback_rows:
+                fallback_rows = validate_events(
+                    fallback_rows, config.profile, source_allowed_domains=domains,
+                    allow_empty=True, now_utc=now).events
+                if not fallback_rows:
+                    fallback_status = "failed"
+            events.extend(fallback_rows)
+        outcomes[run.source_id] = (fallback_status, recorded, error, quarantined)
+    return events, covered, outcomes
+
+
+def scrape_sources(
+    force_refresh: bool = False,
+    sources: list[str] | None = None,
+    scrape=driver.scrape,
+    *,
+    config=CONFIG,
+    cache: ScraperCache | None = None,
+    now_utc: datetime | None = None,
+) -> tuple[list[dict], set[str]]:
+    """Return (events, covered source ids)."""
+    events, covered, _ = scrape_sources_detailed(
+        force_refresh=force_refresh, sources=sources, scrape=scrape,
+        config=config, cache=cache, now_utc=now_utc,
+    )
     return events, covered
 
 

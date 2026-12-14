@@ -301,6 +301,50 @@ class RegressionGuardTests(unittest.TestCase):
             health_alias = json.loads((cfg.data_dir / "health.json").read_text(encoding="utf-8"))
             self.assertEqual(health_alias["sources"][0]["eventCount"], 2)
 
+            # Parity check: --force --merge-from live reports actual scrape/fallback/quarantine outcomes,
+            # matching scheduled run_pipeline even when historical ended rows remain in events.json.
+            for mode in (["--force"], ["--force", "--merge-from", str(live)]):
+                with self.subTest(mode=mode):
+                    with tempfile.TemporaryDirectory() as td:
+                        r2 = Path(td)
+                        (r2 / "site" / "data").mkdir(parents=True)
+                        (r2 / "scripts").mkdir(parents=True)
+                        (r2 / "scripts" / "sources.json").write_text(json.dumps(SOURCES), encoding="utf-8")
+                        c2 = replace(CONFIG, root=r2)
+                        live2 = c2.data_dir / "events.json"
+                        hist = [event(title="Ended Show", date="2026-11-01")]
+                        args_mode = ["--force", "--merge-from", str(live2)] if "--merge-from" in mode else ["--force"]
+
+                        # Case 1: RuntimeError with no cache -> status="failed", lastSuccessAt=None, eventCount=1
+                        live2.write_text(json.dumps({"lastUpdated": "2026-11-01T12:00:00Z", "events": hist}), encoding="utf-8")
+                        self.assertEqual(scrape_mod.main(
+                            args_mode, config=c2, now_utc=NOW, geocoder=False,
+                            scrape=lambda s: (_ for _ in ()).throw(RuntimeError("down")),
+                        ), 0)
+                        h_fail = json.loads((c2.data_dir / "health.json").read_text(encoding="utf-8"))["sources"][0]
+                        self.assertEqual((h_fail["status"], h_fail["lastSuccessAt"], h_fail["eventCount"]), ("failed", None, 1))
+
+                        # Case 2: Clean [] with historical row -> status="empty", eventCount=1
+                        self.assertEqual(scrape_mod.main(
+                            args_mode, config=c2, now_utc=NOW + timedelta(hours=1), geocoder=False,
+                            scrape=lambda s: [],
+                        ), 0)
+                        h_empty = json.loads((c2.data_dir / "health.json").read_text(encoding="utf-8"))["sources"][0]
+                        self.assertEqual((h_empty["status"], h_empty["eventCount"]), ("empty", 1))
+
+                        # Case 3: 2 valid + 1 tinyurl shortener -> quarantined=1
+                        mixed = [
+                            event(title="Good 1", date="2026-12-20"),
+                            event(title="Good 2", date="2026-12-21"),
+                            event(title="Bad URL", date="2026-12-22", url="https://tinyurl.com/x"),
+                        ]
+                        self.assertEqual(scrape_mod.main(
+                            args_mode, config=c2, now_utc=NOW + timedelta(hours=2), geocoder=False,
+                            scrape=lambda s: mixed,
+                        ), 0)
+                        h_q = json.loads((c2.data_dir / "health.json").read_text(encoding="utf-8"))["sources"][0]
+                        self.assertEqual((h_q["status"], h_q["quarantined"]), ("ok", 1))
+
             # --stats uses configured source TTLs (e.g., 72h for gallery5, not default 168h)
             (root / "scripts" / "sources.json").write_text(
                 json.dumps([{**SOURCES[0], "cacheTtlHours": 72}]), encoding="utf-8")

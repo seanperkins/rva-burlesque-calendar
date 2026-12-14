@@ -34,7 +34,7 @@ from rva_calendar_core.geocode import Geocoder, compute_venues
 from rva_calendar_core.health import build_health, last_success_at, load_health, source_health
 from rva_calendar_core.lock import PipelineLock
 
-from scrapers import merge_events, scrape_sources, summarize_merge
+from scrapers import merge_events, scrape_sources_detailed, summarize_merge
 from scrapers.claude_scraper import driver
 
 DEFAULT_DATA_FILE = CONFIG.data_dir / "events.json"
@@ -128,7 +128,7 @@ def main(argv=None, *, config=None, scrape=None, now_utc=None, geocoder=None) ->
 
     with PipelineLock(cfg.cache_dir / "pipeline.lock") as lock:
         cache = ScraperCache(cfg.cache_dir / "scraper_cache.json", ttls=ttls, autosave=False)
-        scraped, covered = scrape_sources(
+        scraped, covered, outcomes = scrape_sources_detailed(
             force_refresh=args.force,
             sources=selected,
             scrape=scraper,
@@ -192,24 +192,24 @@ def main(argv=None, *, config=None, scrape=None, now_utc=None, geocoder=None) ->
                 e["id"]: e for e in (prior_health or {}).get("sources", [])
                 if isinstance(e, dict) and "id" in e
             }
-            targeted = {s["id"] for s in all_sources} if selected is None else set(selected)
             entries = []
             for src in all_sources:
                 sid = src["id"]
                 count = sum(1 for e in merged if e["source"] == sid)
-                entry = cache.cache.get(sid)
-                if sid in covered:
-                    ts = (entry and entry.scraped_at) or payload["lastUpdated"]
-                    entries.append(source_health(sid, "ok" if count else "empty", count, ts, None, 0))
-                elif sid in targeted:
-                    ts = (entry and entry.last_good_at) or last_success_at(prior_health, sid)
-                    st = "cached-fallback" if count else "failed"
-                    entries.append(source_health(sid, st, count, ts, "scrape failed", 0))
+                if sid in outcomes:
+                    st, recorded, err, quarantined = outcomes[sid]
+                    ts = recorded or last_success_at(prior_health, sid)
+                    entries.append(source_health(sid, st, count, ts, err, quarantined))
                 else:
                     prev = prior_by_id.get(sid)
+                    entry = cache.cache.get(sid)
                     ts = (prev and prev.get("lastSuccessAt")) or (entry and entry.last_good_at)
                     st = (prev and prev.get("status")) or ("ok" if count else "empty")
-                    entries.append(source_health(sid, st, count, ts, prev and prev.get("error"), 0))
+                    entries.append(source_health(
+                        sid, st, count, ts,
+                        prev and prev.get("error"),
+                        (prev and prev.get("quarantined")) or 0,
+                    ))
             health = build_health(entries, now, prior_health)
             if read_json(health_path) != health:
                 batch[health_path] = dump_json(health)
