@@ -8,9 +8,12 @@
       "variety"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Look for ANY events tagged as burlesque, cabaret, or variety shows. Gallery5 typically runs a burlesque night on the 3rd Saturday of each month, but they also host one-off troupe productions (Afrotease, Nu Caldonia Rodeo, Immodest Opulence, RadQueer, Poppy la Fae, etc.). Extract real announced dates only \u2014 do not extrapolate the recurring pattern.",
+    "extraInstructions": "Look for ANY events tagged as burlesque, cabaret, or variety shows. Gallery5 typically runs a burlesque night on the 3rd Saturday of each month, but they also host one-off troupe productions (Afrotease, Nu Caldonia Rodeo, Immodest Opulence, RadQueer, Poppy la Fae, etc.). Extract real announced dates only — do not extrapolate the recurring pattern.",
     "allowedDomains": [
-      "eventbrite.com"
+      "eventbrite.com",
+      "buytickets.at",
+      "zeffy.com",
+      "ticketspice.com"
     ]
   },
   {
@@ -28,7 +31,8 @@
       "zeffy.com",
       "buytickets.at",
       "scarletstarletrva.com",
-      "ticketspice.com"
+      "ticketspice.com",
+      "eventbrite.com"
     ]
   },
   {
@@ -41,7 +45,11 @@
       "adult"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "18+ themed burlesque tribute series. Look for show titles, dates, times, and ticket links. Past examples: 'It's Britney B*tch Burlesque', 'Lip Sync Battle Burlesque', 'Liver Alone' (Scream tribute), 'Clothes/Off 2'."
+    "extraInstructions": "18+ themed burlesque tribute series. Look for show titles, dates, times, and ticket links. Past examples: 'It's Britney B*tch Burlesque', 'Lip Sync Battle Burlesque', 'Liver Alone' (Scream tribute), 'Clothes/Off 2'.",
+    "allowedDomains": [
+      "etix.com",
+      "eventbrite.com"
+    ]
   },
   {
     "id": "ellie-quinn",
@@ -52,7 +60,7 @@
       "recurring"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Ellie Quinn Presents produces three recurring shows: (1) Nerdlesque brunch at Grandstaff & Stein (2113 E Main St) on the 1st Sunday monthly; (2) Burlesque Bingo at Basic City Beer Southside (212 W 6th St) on the 4th Friday monthly; (3) RVA Burlesque Bingo at Blue Bee Cider (4811 Bethlehem Rd). Pull dates as announced \u2014 do not extrapolate."
+    "extraInstructions": "Ellie Quinn Presents produces three recurring shows: (1) Nerdlesque brunch at Grandstaff & Stein (2113 E Main St) on the 1st Sunday monthly; (2) Burlesque Bingo at Basic City Beer Southside (212 W 6th St) on the 4th Friday monthly; (3) RVA Burlesque Bingo at Blue Bee Cider (4811 Bethlehem Rd). Pull dates as announced — do not extrapolate."
   },
   {
     "id": "blue-bee",
@@ -66,7 +74,10 @@
     "extraInstructions": "Look for burlesque, cabaret, or pasties-related events. Recurring shows include 'Orchard After Dark' and 'RVA Burlesque Bingo'. Also check https://www.visitrichmondva.com/event/?search=burlesque for any Blue Bee listings.",
     "allowedDomains": [
       "visitrichmondva.com",
-      "elliequinnpresents.square.site"
+      "elliequinnpresents.square.site",
+      "eventbrite.com",
+      "buytickets.at",
+      "ticketspice.com"
     ]
   },
   {
@@ -79,7 +90,13 @@
       "adult"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Firehouse hosts Burlesque Right Meow themed productions through Firehouse Fringe and similar programming. Look for any event titles containing burlesque, cabaret, variety, or BRM show names."
+    "extraInstructions": "Firehouse hosts Burlesque Right Meow themed productions through Firehouse Fringe and similar programming. Look for any event titles containing burlesque, cabaret, variety, or BRM show names.",
+    "allowedDomains": [
+      "buytickets.at",
+      "ticketspice.com",
+      "eventbrite.com",
+      "ovationtix.com"
+    ]
   },
   {
     "id": "veil-brewing",
@@ -103,7 +120,13 @@
       "variety"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Look for burlesque-related events including the Reveal Revue (by Burlesque Right Meow) and Burlesque Bingo (by Ellie Quinn). The bingo is the 4th Friday monthly but pull only announced dates."
+    "extraInstructions": "Look for burlesque-related events including the Reveal Revue (by Burlesque Right Meow) and Burlesque Bingo (by Ellie Quinn). The bingo is the 4th Friday monthly but pull only announced dates.",
+    "allowedDomains": [
+      "buytickets.at",
+      "ticketspice.com",
+      "eventbrite.com",
+      "elliequinnpresents.square.site"
+    ]
   },
   {
     "id": "dreamhaus",
@@ -118,19 +141,27 @@
     "extraInstructions": "New cabaret/burlesque/circus/drag venue in Shockoe Bottom that opened December 2025. Their Full Moon Fest series happens around each full moon. Instagram posts and stories typically list upcoming dates; also check https://www.dreamerfxstudios.com/ if linked.",
     "allowedDomains": [
       "dreamerfxstudios.com",
-      "dreamhausrva.com"
+      "dreamhausrva.com",
+      "eventbrite.com",
+      "buytickets.at",
+      "zeffy.com"
     ]
   },
   {
     "id": "reveler",
     "url": "https://www.revelerexperiences.com/events",
-    "location": "R\u00e9v\u00e9ler Experiences",
+    "location": "Révéler Experiences",
     "address": "3108 W Cary St, Richmond, VA 23221",
     "defaultTags": [
       "variety"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Carytown cabaret venue that hosts R\u00e9v\u00e9ler Cabaret variety nights (jazz + burlesque + magic + drag) and occasional 'Boleros + Burlesque' benefit shows. Look for any burlesque-tagged events."
+    "extraInstructions": "Carytown cabaret venue that hosts Révéler Cabaret variety nights (jazz + burlesque + magic + drag) and occasional 'Boleros + Burlesque' benefit shows. Look for any burlesque-tagged events.",
+    "allowedDomains": [
+      "eventbrite.com",
+      "showclix.com",
+      "buytickets.at"
+    ]
   },
   {
     "id": "crescent-collective",
@@ -141,7 +172,14 @@
       "variety"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Queer-focused rental venue that hosts Pink Faerie Productions and other independent burlesque shows. Look for any burlesque/cabaret-tagged events."
+    "extraInstructions": "Queer-focused rental venue that hosts Pink Faerie Productions and other independent burlesque shows. Look for any burlesque/cabaret-tagged events.",
+    "allowedDomains": [
+      "eventbrite.com",
+      "buytickets.at",
+      "zeffy.com",
+      "ticketspice.com",
+      "square.site"
+    ]
   },
   {
     "id": "rva-burlesque-festival",
@@ -155,7 +193,9 @@
     "cacheTtlHours": 168,
     "extraInstructions": "Annual multi-day burlesque festival, currently slated for early November. Capture the festival dates, ticket links, and any satellite events at specific venues.",
     "allowedDomains": [
-      "zeffy.com"
+      "zeffy.com",
+      "eventbrite.com",
+      "buytickets.at"
     ]
   },
   {
@@ -179,7 +219,13 @@
       "variety"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Nonprofit arts venue in downtown Richmond's Arts District focused on amplifying POC and queer artists. Hosted SparkDazzle Entertainment's burlesque shows and historically Butchertown Burlesque. Look for any event tagged or titled with burlesque, cabaret, pasties, variety, or adult performance."
+    "extraInstructions": "Nonprofit arts venue in downtown Richmond's Arts District focused on amplifying POC and queer artists. Hosted SparkDazzle Entertainment's burlesque shows and historically Butchertown Burlesque. Look for any event tagged or titled with burlesque, cabaret, pasties, variety, or adult performance.",
+    "allowedDomains": [
+      "eventbrite.com",
+      "buytickets.at",
+      "zeffy.com",
+      "ticketspice.com"
+    ]
   },
   {
     "id": "virginia-burlesque",
@@ -201,7 +247,15 @@
       "variety"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "LGBTQ+ tourism events calendar operated by Richmond Region Tourism. Regularly lists RVA burlesque, cabaret, and variety shows \u2014 including one-off productions from independent producers that may not have their own event pages. Search or filter for burlesque/cabaret/pasties. Good for catching shows from queer-focused troupes not tracked elsewhere."
+    "extraInstructions": "LGBTQ+ tourism events calendar operated by Richmond Region Tourism. Regularly lists RVA burlesque, cabaret, and variety shows — including one-off productions from independent producers that may not have their own event pages. Search or filter for burlesque/cabaret/pasties. Good for catching shows from queer-focused troupes not tracked elsewhere.",
+    "allowedDomains": [
+      "eventbrite.com",
+      "etix.com",
+      "buytickets.at",
+      "ticketspice.com",
+      "zeffy.com",
+      "square.site"
+    ]
   },
   {
     "id": "immodest-opulence",
@@ -213,7 +267,13 @@
       "adult"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Richmond-based burlesque troupe led by Empress de Naste. Produces regular shows at Gallery5 (3rd Saturday monthly) and occasional productions at other RVA venues. Look for upcoming event posts and linked ticket pages. Their Gallery5 dates are also captured via the gallery5 source, so prioritize any shows at non-Gallery5 venues."
+    "extraInstructions": "Richmond-based burlesque troupe led by Empress de Naste. Produces regular shows at Gallery5 (3rd Saturday monthly) and occasional productions at other RVA venues. Look for upcoming event posts and linked ticket pages. Their Gallery5 dates are also captured via the gallery5 source, so prioritize any shows at non-Gallery5 venues.",
+    "allowedDomains": [
+      "eventbrite.com",
+      "buytickets.at",
+      "ticketspice.com",
+      "zeffy.com"
+    ]
   },
   {
     "id": "radqueer-productions",
@@ -224,7 +284,13 @@
       "variety"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Autonomous queer arts collective based in Richmond producing burlesque and variety shows ('for rad queers and the people who love them'). Inaugurated March 2026 at Gallery5. Look for upcoming show announcements with dates, venue, and linked Eventbrite tickets. Also collaborates with Nu Caldonia Rodeo and Pink Faerie Productions on joint productions."
+    "extraInstructions": "Autonomous queer arts collective based in Richmond producing burlesque and variety shows ('for rad queers and the people who love them'). Inaugurated March 2026 at Gallery5. Look for upcoming show announcements with dates, venue, and linked Eventbrite tickets. Also collaborates with Nu Caldonia Rodeo and Pink Faerie Productions on joint productions.",
+    "allowedDomains": [
+      "eventbrite.com",
+      "buytickets.at",
+      "ticketspice.com",
+      "zeffy.com"
+    ]
   },
   {
     "id": "pink-faerie-productions",
@@ -235,7 +301,13 @@
       "variety"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Richmond burlesque producer led by Poppy la Fae and Sally Stardust. Produces themed shows at Crescent Collective and other RVA venues. Recent productions include 'Nothing But Glitter And Lashes' (Chappell Roan tribute) and 'Glitter and Lashes 2.0'. Look for event announcements with dates, venue, and ticket links."
+    "extraInstructions": "Richmond burlesque producer led by Poppy la Fae and Sally Stardust. Produces themed shows at Crescent Collective and other RVA venues. Recent productions include 'Nothing But Glitter And Lashes' (Chappell Roan tribute) and 'Glitter and Lashes 2.0'. Look for event announcements with dates, venue, and ticket links.",
+    "allowedDomains": [
+      "eventbrite.com",
+      "buytickets.at",
+      "ticketspice.com",
+      "zeffy.com"
+    ]
   },
   {
     "id": "richmond-cultureworks",
@@ -246,10 +318,14 @@
       "variety"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Richmond arts events aggregator that independently lists burlesque, cabaret, and variety shows \u2014 including Pours and Pasties, Burlesque Bingo, BRM shows, and RVA Burlesque Festival dates. Good for catching independently submitted events that may not appear on other tracked sources. Search or browse by keyword 'burlesque' or 'cabaret'.",
+    "extraInstructions": "Richmond arts events aggregator that independently lists burlesque, cabaret, and variety shows — including Pours and Pasties, Burlesque Bingo, BRM shows, and RVA Burlesque Festival dates. Good for catching independently submitted events that may not appear on other tracked sources. Search or browse by keyword 'burlesque' or 'cabaret'.",
     "allowedDomains": [
       "etix.com",
-      "buytickets.at"
+      "buytickets.at",
+      "eventbrite.com",
+      "ticketspice.com",
+      "zeffy.com",
+      "square.site"
     ]
   },
   {
@@ -262,7 +338,13 @@
       "adult"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Virginia's longest-running burlesque showcase centering BIPOC performers, produced by Venessa Chevelle since 2016. Most shows are at Gallery5 (3rd Saturday), but occasional productions appear at other RVA venues. Gallery5 shows are also captured via the gallery5 source \u2014 prioritize any events at non-Gallery5 venues. Look for show announcements with dates, venue, and linked Eventbrite ticket pages. Also check https://www.facebook.com/AfroteaseRVA/ for cross-posted event details."
+    "extraInstructions": "Virginia's longest-running burlesque showcase centering BIPOC performers, produced by Venessa Chevelle since 2016. Most shows are at Gallery5 (3rd Saturday), but occasional productions appear at other RVA venues. Gallery5 shows are also captured via the gallery5 source — prioritize any events at non-Gallery5 venues. Look for show announcements with dates, venue, and linked Eventbrite ticket pages. Also check https://www.facebook.com/AfroteaseRVA/ for cross-posted event details.",
+    "allowedDomains": [
+      "eventbrite.com",
+      "buytickets.at",
+      "ticketspice.com",
+      "zeffy.com"
+    ]
   },
   {
     "id": "nu-rodeo-caldonia",
@@ -273,7 +355,13 @@
       "variety"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Richmond queer BIPOC production team and artist collective combining burlesque and devised theater. Past productions include 'The Wild Caldonia Rodeo' and 'Pastie Palette: Burlesque of All Hues' at Gallery5, plus joint shows with RadQueer Productions and Pink Faerie Productions. Look for show announcements with dates, venue, and linked ticket pages."
+    "extraInstructions": "Richmond queer BIPOC production team and artist collective combining burlesque and devised theater. Past productions include 'The Wild Caldonia Rodeo' and 'Pastie Palette: Burlesque of All Hues' at Gallery5, plus joint shows with RadQueer Productions and Pink Faerie Productions. Look for show announcements with dates, venue, and linked ticket pages.",
+    "allowedDomains": [
+      "eventbrite.com",
+      "buytickets.at",
+      "ticketspice.com",
+      "zeffy.com"
+    ]
   },
   {
     "id": "hardywood",
@@ -284,7 +372,12 @@
       "variety"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Richmond craft brewery that hosts burlesque events including Ellie Quinn productions and historically Boom Boom Basics showcases. Look for any event titles or descriptions containing burlesque, cabaret, pasties, or variety show. Only the Richmond location (Ownby Ln) \u2014 do not scrape the West Creek (Goochland) calendar."
+    "extraInstructions": "Richmond craft brewery that hosts burlesque events including Ellie Quinn productions and historically Boom Boom Basics showcases. Look for any event titles or descriptions containing burlesque, cabaret, pasties, or variety show. Only the Richmond location (Ownby Ln) — do not scrape the West Creek (Goochland) calendar.",
+    "allowedDomains": [
+      "elliequinnpresents.square.site",
+      "eventbrite.com",
+      "buytickets.at"
+    ]
   },
   {
     "id": "visit-richmond-va",
@@ -295,7 +388,15 @@
       "variety"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Richmond Region Tourism events calendar. Independently aggregates burlesque, cabaret, and variety shows submitted by venues and producers \u2014 including Ember Music Hall's themed series, BRM shows, Burlesque Bingo, and the RVA Burlesque Festival. Complements outrva.com (LGBTQ-focused) and richmond-cultureworks (arts-focused) by surfacing mainstream venue submissions that may not appear on either. Search by keyword 'burlesque'; also try 'cabaret'."
+    "extraInstructions": "Richmond Region Tourism events calendar. Independently aggregates burlesque, cabaret, and variety shows submitted by venues and producers — including Ember Music Hall's themed series, BRM shows, Burlesque Bingo, and the RVA Burlesque Festival. Complements outrva.com (LGBTQ-focused) and richmond-cultureworks (arts-focused) by surfacing mainstream venue submissions that may not appear on either. Search by keyword 'burlesque'; also try 'cabaret'.",
+    "allowedDomains": [
+      "eventbrite.com",
+      "etix.com",
+      "buytickets.at",
+      "ticketspice.com",
+      "zeffy.com",
+      "square.site"
+    ]
   },
   {
     "id": "richmond-triangle-players",
@@ -307,7 +408,11 @@
       "themed"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "LGBTQ nonprofit theater in Scott's Addition that periodically hosts 'Black Burlesque' / 'Black is Beautiful' showcases celebrating Black burlesque performers, hosted by Jo'Rie Tigerlily and Qing Blaze. Not a monthly recurring series \u2014 pull only announced dates from this production page and cross-check https://rtriangle.org/tickets/ for the current season listing in case other burlesque/cabaret-tagged shows appear."
+    "extraInstructions": "LGBTQ nonprofit theater in Scott's Addition that periodically hosts 'Black Burlesque' / 'Black is Beautiful' showcases celebrating Black burlesque performers, hosted by Jo'Rie Tigerlily and Qing Blaze. Not a monthly recurring series — pull only announced dates from this production page and cross-check https://rtriangle.org/tickets/ for the current season listing in case other burlesque/cabaret-tagged shows appear.",
+    "allowedDomains": [
+      "ovationtix.com",
+      "eventbrite.com"
+    ]
   },
   {
     "id": "rva-burlesque-instagram",
@@ -320,7 +425,12 @@
     "cacheTtlHours": 72,
     "extraInstructions": "Community Instagram account (not a single troupe or venue) that aggregates burlesque/cabaret event announcements, ticket links, and a newsletter covering RVA-area shows across multiple producers and venues. Useful for catching one-off or independently produced shows (e.g. themed nerdlesque nights, guest showcases) that don't have their own dedicated event pages and aren't already surfaced by other tracked sources. Extract only posts with concrete announced dates/venues.",
     "allowedDomains": [
-      "linktr.ee"
+      "linktr.ee",
+      "eventbrite.com",
+      "buytickets.at",
+      "ticketspice.com",
+      "zeffy.com",
+      "etix.com"
     ]
   },
   {
@@ -333,7 +443,12 @@
       "adult"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Scott's Addition brewery that hosts Burlesque Right Meow's 'Pours and Pasties' burlesque and variety show, typically monthly. Filter the happenings page for events with 'Pours & Pasties' or 'Burlesque' in the title at the Richmond/Scott's Addition location specifically (the page also lists a separate Fredericksburg location's events \u2014 exclude those). Capture date, time, and ticket link."
+    "extraInstructions": "Scott's Addition brewery that hosts Burlesque Right Meow's 'Pours and Pasties' burlesque and variety show, typically monthly. Filter the happenings page for events with 'Pours & Pasties' or 'Burlesque' in the title at the Richmond/Scott's Addition location specifically (the page also lists a separate Fredericksburg location's events — exclude those). Capture date, time, and ticket link.",
+    "allowedDomains": [
+      "buytickets.at",
+      "ticketspice.com",
+      "eventbrite.com"
+    ]
   },
   {
     "id": "grandstaff-stein",
@@ -345,7 +460,11 @@
       "recurring"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Speakeasy/restaurant hosting a recurring Burlesque Brunch (the venue for Ellie Quinn Presents' nerdlesque brunch, already tracked via the ellie-quinn source). Scrape this venue page directly since it may list additional dates or venue-specific details not on Ellie Quinn's own site. No cover charge; check for date/time listings and any non-Ellie-Quinn burlesque bookings."
+    "extraInstructions": "Speakeasy/restaurant hosting a recurring Burlesque Brunch (the venue for Ellie Quinn Presents' nerdlesque brunch, already tracked via the ellie-quinn source). Scrape this venue page directly since it may list additional dates or venue-specific details not on Ellie Quinn's own site. No cover charge; check for date/time listings and any non-Ellie-Quinn burlesque bookings.",
+    "allowedDomains": [
+      "elliequinnpresents.square.site",
+      "eventbrite.com"
+    ]
   },
   {
     "id": "styleweekly-calendar",
@@ -356,7 +475,14 @@
       "variety"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Richmond alt-weekly newspaper's community events calendar, independently lists burlesque/cabaret/variety shows submitted by producers (RadQueer, SparkDazzle, Immodest Opulence, Pink Faerie, etc.) that may include listing details or dates not surfaced by other tracked aggregators. Search/filter for 'burlesque' or 'cabaret'. Requires a browser user-agent \u2014 a plain fetch without one can 403."
+    "extraInstructions": "Richmond alt-weekly newspaper's community events calendar, independently lists burlesque/cabaret/variety shows submitted by producers (RadQueer, SparkDazzle, Immodest Opulence, Pink Faerie, etc.) that may include listing details or dates not surfaced by other tracked aggregators. Search/filter for 'burlesque' or 'cabaret'. Requires a browser user-agent — a plain fetch without one can 403.",
+    "allowedDomains": [
+      "eventbrite.com",
+      "etix.com",
+      "buytickets.at",
+      "ticketspice.com",
+      "zeffy.com"
+    ]
   },
   {
     "id": "psycho-7-productions",
@@ -367,7 +493,13 @@
       "variety"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Richmond nerdlesque/variety production team running pop-culture-themed burlesque shows (e.g. 'Super Mario Cabaret', 'Diamonds and Pearls: A Pok\u00e9mon Nerdlesque Gathering', 'Avatar - The Last Reveal', the recurring 'Nerdy Thirsty Thursdays' kickback) at venues including Gallery5 and The Basement RVA. Cross-check their Eventbrite organizer page (search 'Psycho 7 Productions' or 'Storm Psycho 6/ Psycho 7 Productions') for ticket links. Extract only announced dates; skip any show already captured via the gallery5 or the-basement-rva sources unless this page has additional date/detail not listed there."
+    "extraInstructions": "Richmond nerdlesque/variety production team running pop-culture-themed burlesque shows (e.g. 'Super Mario Cabaret', 'Diamonds and Pearls: A Pokémon Nerdlesque Gathering', 'Avatar - The Last Reveal', the recurring 'Nerdy Thirsty Thursdays' kickback) at venues including Gallery5 and The Basement RVA. Cross-check their Eventbrite organizer page (search 'Psycho 7 Productions' or 'Storm Psycho 6/ Psycho 7 Productions') for ticket links. Extract only announced dates; skip any show already captured via the gallery5 or the-basement-rva sources unless this page has additional date/detail not listed there.",
+    "allowedDomains": [
+      "eventbrite.com",
+      "buytickets.at",
+      "ticketspice.com",
+      "zeffy.com"
+    ]
   },
   {
     "id": "galaxycon-richmond-after-dark",
@@ -380,7 +512,13 @@
       "adult"
     ],
     "cacheTtlHours": 168,
-    "extraInstructions": "Annual pop-culture convention (typically late March) that runs an 18+ 'After Dark Cabaret' featuring nerdlesque, crossplay, and burlesque variety acts as a ticketed add-on. Capture the specific After Dark Cabaret date/time and ticket link for the current year's con \u2014 do not pull unrelated daytime programming. Only announced dates; this is not a monthly recurring show."
+    "extraInstructions": "Annual pop-culture convention (typically late March) that runs an 18+ 'After Dark Cabaret' featuring nerdlesque, crossplay, and burlesque variety acts as a ticketed add-on. Capture the specific After Dark Cabaret date/time and ticket link for the current year's con — do not pull unrelated daytime programming. Only announced dates; this is not a monthly recurring show.",
+    "allowedDomains": [
+      "eventbrite.com",
+      "eventeny.com",
+      "tixr.com",
+      "showclix.com"
+    ]
   },
   {
     "id": "brm-linktree",
@@ -397,7 +535,8 @@
       "zeffy.com",
       "buytickets.at",
       "ticketspice.com",
-      "scarletstarletrva.com"
+      "scarletstarletrva.com",
+      "eventbrite.com"
     ]
   },
   {
@@ -410,6 +549,11 @@
       "adult"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Richmond burlesque performer and instructor who teaches 18+ burlesque classes and workshops at Crescent Collective (costuming, hosting, pastie-making). Her Big Cartel schedule page lists class dates, and her shop may also list ticketed showcases or student shows. Capture only public shows and showcases with a concrete date, venue and ticket URL. Skip pure classes and workshops unless they are labeled as performances. Her shows at Gallery5 are also captured via the gallery5 source, so prioritize any non-Gallery5 bookings."
+    "extraInstructions": "Richmond burlesque performer and instructor who teaches 18+ burlesque classes and workshops at Crescent Collective (costuming, hosting, pastie-making). Her Big Cartel schedule page lists class dates, and her shop may also list ticketed showcases or student shows. Capture only public shows and showcases with a concrete date, venue and ticket URL. Skip pure classes and workshops unless they are labeled as performances. Her shows at Gallery5 are also captured via the gallery5 source, so prioritize any non-Gallery5 bookings.",
+    "allowedDomains": [
+      "eventbrite.com",
+      "buytickets.at",
+      "zeffy.com"
+    ]
   }
 ]

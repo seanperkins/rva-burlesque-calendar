@@ -627,6 +627,24 @@ console.log(JSON.stringify({
         self.assertIn('class="hub-banner"', self.page)
         self.assertIn('href="https://rva-arts-hub.netlify.app/?scenes=burlesque"', self.page)
 
+    def test_scraper_prompt_follows_ticket_links_for_prices(self):
+        from scrapers.claude_scraper import PROMPT
+
+        self.assertIn("ticket link", PROMPT.lower())
+        self.assertIn("costvalue", PROMPT.lower())
+        self.assertIn("do not mark the whole source as blocked", PROMPT.lower())
+
+    def test_venue_sources_allow_ticketing_domains(self):
+        sources = {
+            s["id"]: set(s.get("allowedDomains") or [])
+            for s in json.loads((ROOT / "scripts" / "sources.json").read_text(encoding="utf-8"))
+        }
+        self.assertIn("eventbrite.com", sources["gallery5"])
+        self.assertIn("etix.com", sources["ember"])
+        self.assertIn("buytickets.at", sources["basic-city"])
+        self.assertIn("eventbrite.com", sources["crescent-collective"])
+        self.assertIn("eventbrite.com", sources["reveler"])
+
 
 if __name__ == "__main__":
     unittest.main()
