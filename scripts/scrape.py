@@ -142,16 +142,17 @@ def main(argv=None, *, config=None, scrape=None, now_utc=None, geocoder=None) ->
             prior_health=prior_health if targets_live else None,
         )
 
+        domains = build_source_allowed_domains(all_sources)
         if args.no_merge:
             merged = scraped
             existing_for_guard = live_existing if targets_live else None
         else:
             merge_path = Path(args.merge_from) if args.merge_from else live_events_path
             existing = read_json(merge_path, {}).get("events", [])
-            merged = merge_events(existing, scraped, covered, now_utc=now)
+            merged = merge_events(
+                existing, scraped, covered, now_utc=now, source_allowed_domains=domains
+            )
             existing_for_guard = live_existing if targets_live else existing
-
-        domains = build_source_allowed_domains(all_sources)
         result = validate_events(
             merged,
             cfg.profile,

@@ -13,6 +13,8 @@ def merge_events(
     scraped: list,
     covered_sources: set | None = None,
     now_utc: datetime | None = None,
+    *,
+    source_allowed_domains: dict | None = None,
 ) -> list:
     """Replace upcoming rows of covered sources with ``scraped``; keep history.
 
@@ -21,7 +23,8 @@ def merge_events(
     """
     return tentative_promote(
         existing, scraped, now_utc=now_utc or datetime.now(timezone.utc),
-        covered_sources=covered_sources, venue_aliases=CONFIG.venue_aliases)
+        covered_sources=covered_sources, venue_aliases=CONFIG.venue_aliases,
+        source_allowed_domains=source_allowed_domains)
 
 
 def summarize_merge(before: Iterable[dict], after: Iterable[dict]) -> dict:

@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:2026-10-17-2000-gallery5@rvaburlesque
-DTSTAMP:20261214T225907Z
+DTSTAMP:20261214T232928Z
 DTSTART;TZID=America/New_York:20261017T200000
 DTEND;TZID=America/New_York:20261017T230000
 SUMMARY:Spooky-ish\, Presented by SparkDazzle Entertainment
@@ -39,7 +39,7 @@ URL:https://gallery5arts.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-30-2000-reveler@rvaburlesque
-DTSTAMP:20261214T225907Z
+DTSTAMP:20261214T232928Z
 DTSTART;TZID=America/New_York:20261030T200000
 DTEND;TZID=America/New_York:20261030T220000
 SUMMARY:Révéler Cabaret: Halloween Edition
@@ -53,7 +53,7 @@ URL:https://www.revelerexperiences.com/event/reveler-cabaret-halloween-edit
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-31-1900-dreamhaus@rvaburlesque
-DTSTAMP:20261214T225907Z
+DTSTAMP:20261214T232928Z
 DTSTART;TZID=America/New_York:20261031T190000
 DTEND;TZID=America/New_York:20261101T020000
 SUMMARY:ScreamHaus Halloween Spookeasy
@@ -67,130 +67,47 @@ URL:https://www.dreamerfxstudios.com/event-details-registration/screamhaus-
  spookeasy
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-11-05-0000-rva-burlesque-festival-d1bb41@rvaburlesque
-DTSTAMP:20261214T225907Z
-DTSTART;VALUE=DATE:20261105
-DTEND;VALUE=DATE:20261106
-SUMMARY:RVA Burlesque Festival 2026
-DESCRIPTION:Annual RVA Burlesque Festival\, running November 5th-7th\, 2026
-  in Richmond\, VA. Tickets are listed as available now on Zeffy. The festi
- val site gave no venue\, times or per-show schedule.\n\nMore info: https:/
- /www.zeffy.com/en-US/ticketing/2026-rva-burlesque-festival
+UID:2026-11-05-1900-rva-burlesque-festival@rvaburlesque
+DTSTAMP:20261214T232928Z
+DTSTART;TZID=America/New_York:20261105T190000
+DTEND;TZID=America/New_York:20261105T230000
+SUMMARY:RVA Burlesque Festival 2026 – Thursday
+LOCATION:The Workshop by T&D\, Richmond\, VA
+DESCRIPTION:Thursday night of the annual RVA Burlesque Festival\, Nov 5-7\,
+  2026 in Richmond\, VA. Showtimes and lineup were not visible on the pages
+  retrieved.\n\nCost: $20 advance\, $25 at the door\n\nMore info: https://w
+ ww.zeffy.com/en-US/ticketing/2026-rva-burlesque-festival
 URL:https://www.zeffy.com/en-US/ticketing/2026-rva-burlesque-festival
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-11-05-0000-brm-linktree@rvaburlesque
-DTSTAMP:20261214T225907Z
-DTSTART;VALUE=DATE:20261105
-DTEND;VALUE=DATE:20261106
-SUMMARY:The 2026 RVA Burlesque Festival
-LOCATION:Richmond\, VA
-DESCRIPTION:The 2026 RVA Burlesque Festival in Richmond\, VA\, listed on th
- e Burlesque Right Meow link hub for Nov 5-7.\n\nMore info: https://www.zef
+UID:2026-11-06-1900-rva-burlesque-festival@rvaburlesque
+DTSTAMP:20261214T232928Z
+DTSTART;TZID=America/New_York:20261106T190000
+DTEND;TZID=America/New_York:20261106T230000
+SUMMARY:RVA Burlesque Festival 2026 – Friday
+LOCATION:Ember Music Hall\, 309 E Broad St\, Richmond\, VA 23219
+DESCRIPTION:Friday night of the annual RVA Burlesque Festival\, Nov 5-7\, 2
+ 026 in Richmond\, VA. Showtimes and lineup were not visible on the pages r
+ etrieved.\n\nCost: $25 advance\, $30 at the door\n\nMore info: https://www
+ .zeffy.com/en-US/ticketing/2026-rva-burlesque-festival
+URL:https://www.zeffy.com/en-US/ticketing/2026-rva-burlesque-festival
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-07-1900-rva-burlesque-festival@rvaburlesque
+DTSTAMP:20261214T232928Z
+DTSTART;TZID=America/New_York:20261107T190000
+DTEND;TZID=America/New_York:20261107T230000
+SUMMARY:RVA Burlesque Festival 2026 – Saturday
+LOCATION:Bolling Haxall House\, Richmond\, VA
+DESCRIPTION:Saturday of the annual RVA Burlesque Festival\, Nov 5-7\, 2026 
+ in Richmond\, VA. Showtimes and lineup were not visible on the pages retri
+ eved.\n\nCost: $30 advance\, $35 at the door\n\nMore info: https://www.zef
  fy.com/en-US/ticketing/2026-rva-burlesque-festival
 URL:https://www.zeffy.com/en-US/ticketing/2026-rva-burlesque-festival
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-11-05-0000-rva-burlesque-festival-6d6464@rvaburlesque
-DTSTAMP:20261214T225907Z
-DTSTART;VALUE=DATE:20261105
-DTEND;VALUE=DATE:20261106
-SUMMARY:RVA Burlesque Festival 2026 – Thursday
-LOCATION:The Workshop by T&D
-DESCRIPTION:Thursday night of the annual RVA Burlesque Festival\, Nov 5-7\,
-  2026 in Richmond\, VA. Showtimes and lineup were not visible on the pages
-  retrieved.\n\nMore info: https://www.zeffy.com/en-US/ticketing/2026-rva-b
- urlesque-festival
-URL:https://www.zeffy.com/en-US/ticketing/2026-rva-burlesque-festival
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-11-05-1900-richmond-cultureworks@rvaburlesque
-DTSTAMP:20261214T225907Z
-DTSTART;TZID=America/New_York:20261105T190000
-DTEND;TZID=America/New_York:20261105T230000
-SUMMARY:RVA Burlesque Festival – Thursday Night
-LOCATION:The Workshop by T&D\, Richmond\, VA
-DESCRIPTION:Opening night of the 2026 RVA Burlesque Festival\, three days o
- f burlesque performers from across the country. Weekender passes are also 
- available ($65 GA\, $100 VIP).\n\nCost: $20 advance\, $25 at the door\n\nM
- ore info: https://calendar.richmondcultureworks.org/events/rva-burlesque-f
- estival/
-URL:https://calendar.richmondcultureworks.org/events/rva-burlesque-festival
- /
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-11-06-0000-rva-burlesque-festival@rvaburlesque
-DTSTAMP:20261214T225907Z
-DTSTART;VALUE=DATE:20261106
-DTEND;VALUE=DATE:20261107
-SUMMARY:RVA Burlesque Festival 2026 – Friday
-LOCATION:Ember Music Hall
-DESCRIPTION:Friday night of the annual RVA Burlesque Festival\, Nov 5-7\, 2
- 026 in Richmond\, VA. Showtimes and lineup were not visible on the pages r
- etrieved.\n\nMore info: https://www.zeffy.com/en-US/ticketing/2026-rva-bur
- lesque-festival
-URL:https://www.zeffy.com/en-US/ticketing/2026-rva-burlesque-festival
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-11-06-1900-richmond-cultureworks@rvaburlesque
-DTSTAMP:20261214T225907Z
-DTSTART;TZID=America/New_York:20261106T190000
-DTEND;TZID=America/New_York:20261106T230000
-SUMMARY:RVA Burlesque Festival – Friday Night
-LOCATION:Ember Music Hall\, 309 E Broad St\, Richmond\, VA 23219
-DESCRIPTION:Friday night of the 2026 RVA Burlesque Festival\, three days of
-  burlesque performers from across the country. Weekender passes are also a
- vailable ($65 GA\, $100 VIP).\n\nCost: $25 advance\, $30 at the door\n\nMo
- re info: https://calendar.richmondcultureworks.org/events/rva-burlesque-fe
- stival/
-URL:https://calendar.richmondcultureworks.org/events/rva-burlesque-festival
- /
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-11-07-0000-rva-burlesque-festival@rvaburlesque
-DTSTAMP:20261214T225907Z
-DTSTART;VALUE=DATE:20261107
-DTEND;VALUE=DATE:20261108
-SUMMARY:RVA Burlesque Festival 2026 – Saturday
-LOCATION:Bolling Haxall House
-DESCRIPTION:Saturday of the annual RVA Burlesque Festival\, Nov 5-7\, 2026 
- in Richmond\, VA. Showtimes and lineup were not visible on the pages retri
- eved.\n\nMore info: https://www.zeffy.com/en-US/ticketing/2026-rva-burlesq
- ue-festival
-URL:https://www.zeffy.com/en-US/ticketing/2026-rva-burlesque-festival
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-11-07-1900-richmond-cultureworks@rvaburlesque
-DTSTAMP:20261214T225907Z
-DTSTART;TZID=America/New_York:20261107T190000
-DTEND;TZID=America/New_York:20261107T230000
-SUMMARY:RVA Burlesque Festival – Saturday Night
-LOCATION:Bolling Haxall House\, Richmond\, VA
-DESCRIPTION:Saturday night of the 2026 RVA Burlesque Festival\, three days 
- of burlesque performers from across the country. Weekender passes are also
-  available ($65 GA\, $100 VIP).\n\nCost: $30 advance\, $35 at the door\n\n
- More info: https://calendar.richmondcultureworks.org/events/rva-burlesque-
- festival/
-URL:https://calendar.richmondcultureworks.org/events/rva-burlesque-festival
- /
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-11-08-1300-gallery5@rvaburlesque
-DTSTAMP:20261214T225907Z
-DTSTART;TZID=America/New_York:20261108T130000
-DTEND;TZID=America/New_York:20261108T160000
-SUMMARY:Briney Brunch Variety Show
-LOCATION:Gallery5\, 200 West Marshall Street\, Richmond\, VA 23220
-DESCRIPTION:Michelle Livigne hosts a Dolly Parton homage variety show of pi
- ckle puns\, parodies and spectacles\, with live music\, comedy and burlesq
- ue. Doors 1 p.m.\, show 2 p.m.\n\nMore info: https://gallery5arts.org/cale
- ndar/richmond-pickle-party-briney-brunch-variety-show
-URL:https://gallery5arts.org/calendar/richmond-pickle-party-briney-brunch-v
- ariety-show
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-11-08-1400-gallery5@rvaburlesque
-DTSTAMP:20261214T225907Z
+DTSTAMP:20261214T232928Z
 DTSTART;TZID=America/New_York:20261108T140000
 DTEND;TZID=America/New_York:20261108T160000
 SUMMARY:Briney Brunch Variety Show
@@ -204,7 +121,7 @@ URL:https://www.eventbrite.com/e/briney-brunch-variety-hour-tickets-2003848
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-11-1900-gallery5@rvaburlesque
-DTSTAMP:20261214T225907Z
+DTSTAMP:20261214T232928Z
 DTSTART;TZID=America/New_York:20261111T190000
 DTEND;TZID=America/New_York:20261111T220000
 SUMMARY:Artfully Exposed: Burlesque Student Recital | 18+
@@ -218,7 +135,7 @@ URL:https://gallery5arts.org/calendar/artfully-exposed-burlesque-student-re
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-14-2000-crescent-collective@rvaburlesque
-DTSTAMP:20261214T225907Z
+DTSTAMP:20261214T232928Z
 DTSTART;TZID=America/New_York:20261114T200000
 DTEND;TZID=America/New_York:20261114T220000
 SUMMARY:A Knight of Secrets & Seduction
@@ -233,7 +150,7 @@ URL:https://www.rvacrescentcollective.com/events/a-knight-of-secrets-seduct
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-19-1900-crescent-collective@rvaburlesque
-DTSTAMP:20261214T225907Z
+DTSTAMP:20261214T232928Z
 DTSTART;TZID=America/New_York:20261119T190000
 DTEND;TZID=America/New_York:20261119T210000
 SUMMARY:Karaokque - Karaoke Sing & Striptacular!
@@ -247,7 +164,7 @@ URL:https://www.rvacrescentcollective.com/events
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-21-2000-gallery5@rvaburlesque
-DTSTAMP:20261214T225907Z
+DTSTAMP:20261214T232928Z
 DTSTART;TZID=America/New_York:20261121T200000
 DTEND;TZID=America/New_York:20261121T230000
 SUMMARY:Jo'Rie's Bday Jump Off Vol. 5 | 18+
@@ -261,7 +178,7 @@ URL:https://gallery5arts.org/calendar/2026/10/22/jories-bday-jump-off-vol-5
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-27-1900-basic-city@rvaburlesque
-DTSTAMP:20261214T225907Z
+DTSTAMP:20261214T232928Z
 DTSTART;TZID=America/New_York:20261127T190000
 DTEND;TZID=America/New_York:20261127T220000
 SUMMARY:Nerdleque by Psycho 7 Productions
@@ -272,31 +189,20 @@ DESCRIPTION:Nerdleque\, a nerd-themed burlesque show by Psycho 7 Production
 URL:https://basiccityrva.com/calendar
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-11-28-0000-brm-linktree@rvaburlesque
-DTSTAMP:20261214T225907Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
+UID:2026-11-28-1930-basic-city@rvaburlesque
+DTSTAMP:20261214T232928Z
+DTSTART;TZID=America/New_York:20261128T193000
+DTEND;TZID=America/New_York:20261128T220000
 SUMMARY:The Reveal Revue: A Night Of Budding Burlesque Performances
-LOCATION:Basic City Beer Co
+LOCATION:Basic City RVA\, 212 W 6th St\, Richmond\, VA 23224
 DESCRIPTION:A night of budding burlesque performances presented by Burlesqu
  e Right Meow.\n\nMore info: https://buytickets.at/burlesquerightmeowllc/25
  06569
 URL:https://buytickets.at/burlesquerightmeowllc/2506569
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-11-28-1930-basic-city@rvaburlesque
-DTSTAMP:20261214T225907Z
-DTSTART;TZID=America/New_York:20261128T193000
-DTEND;TZID=America/New_York:20261128T220000
-SUMMARY:Burlesque Right Meow
-LOCATION:Basic City RVA\, 212 W 6th St\, Richmond\, VA 23224
-DESCRIPTION:Burlesque Right Meow show listed on the Basic City RVA events c
- alendar.\n\nMore info: https://basiccityrva.com/calendar
-URL:https://basiccityrva.com/calendar
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-04-1700-gallery5@rvaburlesque
-DTSTAMP:20261214T225907Z
+DTSTAMP:20261214T232928Z
 DTSTART;TZID=America/New_York:20261204T170000
 DTEND;TZID=America/New_York:20261204T230000
 SUMMARY:First Fridays: Yuletide Monsters First Friday Kick-off!
@@ -311,7 +217,7 @@ URL:https://gallery5arts.org/calendar/first-fridays-yuletide-monsters-first
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-04-2000-blue-bee@rvaburlesque
-DTSTAMP:20261214T225907Z
+DTSTAMP:20261214T232928Z
 DTSTART;TZID=America/New_York:20261204T200000
 DTEND;TZID=America/New_York:20261204T213000
 SUMMARY:Orchard After Dark December
@@ -325,7 +231,7 @@ URL:https://www.bluebeecider.com/facebook-event/orchard-after-dark-december
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-05-1900-dreamhaus@rvaburlesque
-DTSTAMP:20261214T225907Z
+DTSTAMP:20261214T232928Z
 DTSTART;TZID=America/New_York:20261205T190000
 DTEND;TZID=America/New_York:20261205T230000
 SUMMARY:The Untitled Christmas Show\, a Christmas Cabaret
@@ -339,7 +245,7 @@ URL:https://www.dreamhausrva.com/event-details-registration/the-untitled-ch
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-10-2000-gallery5@rvaburlesque
-DTSTAMP:20261214T225907Z
+DTSTAMP:20261214T232928Z
 DTSTART;TZID=America/New_York:20261210T200000
 DTEND;TZID=America/New_York:20261210T230000
 SUMMARY:Nerdy Thirsty Thursdays
@@ -351,32 +257,8 @@ DESCRIPTION:Pop-culture cozyback with a free Jackbox competition\, trading
 URL:https://gallery5arts.org/calendar
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-12-0000-burlesque-right-meow@rvaburlesque
-DTSTAMP:20261214T225907Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-SUMMARY:Pours and Pasties Burlesque and Variety Show
-LOCATION:Strangeways Brewing\, Scott's Addition\, Richmond\, VA
-DESCRIPTION:Burlesque Right Meow's recurring burlesque and variety show at 
- Strangeways Brewing in Scott's Addition.\n\nMore info: https://buytickets.
- at/burlesquerightmeowllc/2512512
-URL:https://buytickets.at/burlesquerightmeowllc/2512512
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-12-0000-brm-linktree@rvaburlesque
-DTSTAMP:20261214T225907Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-SUMMARY:Pours and Pasties Burlesque and Variety Show
-LOCATION:Strangeways Brewing - Scott's Addition
-DESCRIPTION:Burlesque and variety show presented by Burlesque Right Meow at
-  Strangeways Brewing in Scott's Addition.\n\nMore info: https://buytickets
- .at/burlesquerightmeowllc/2512512
-URL:https://buytickets.at/burlesquerightmeowllc/2512512
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-12-1900-richmond-cultureworks@rvaburlesque
-DTSTAMP:20261214T225907Z
+DTSTAMP:20261214T232928Z
 DTSTART;TZID=America/New_York:20261212T190000
 DTEND;TZID=America/New_York:20261212T210000
 SUMMARY:Vavoomsday
@@ -389,24 +271,20 @@ URL:https://www.etix.com/ticket/p/81194539/vavoomsday-richmond-ember-music-
  hall
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-12-2030-richmond-cultureworks@rvaburlesque
-DTSTAMP:20261214T225907Z
+UID:2026-12-12-2030-burlesque-right-meow@rvaburlesque
+DTSTAMP:20261214T232928Z
 DTSTART;TZID=America/New_York:20261212T203000
 DTEND;TZID=America/New_York:20261212T230000
-SUMMARY:Pours and Pasties Burlesque and Variety Show!
-LOCATION:Strangeways Brewing RVA – Scotts Addition\, 3110 W Leigh St\, Ri
- chmond\, VA 23230
-DESCRIPTION:Burlesque and variety show presented by Burlesque Right Meow at
-  Strangeways Brewing. Tickets are $15 in advance\, $20 at the door\, and $
- 22 for VIP reserved seating.\n\nCost: $15 - $22\n\nMore info: https://cale
- ndar.richmondcultureworks.org/events/pours-and-pasties-burlesque-and-varie
- ty-show-6/
-URL:https://calendar.richmondcultureworks.org/events/pours-and-pasties-burl
- esque-and-variety-show-6/
+SUMMARY:Pours and Pasties Burlesque and Variety Show
+LOCATION:Strangeways Brewing\, 3110 W Leigh St\, Richmond\, VA 23230
+DESCRIPTION:Burlesque Right Meow's recurring burlesque and variety show at 
+ Strangeways Brewing in Scott's Addition.\n\nCost: $15 - $22\n\nMore info: 
+ https://buytickets.at/burlesquerightmeowllc/2512512
+URL:https://buytickets.at/burlesquerightmeowllc/2512512
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-13-1800-gallery5@rvaburlesque
-DTSTAMP:20261214T225907Z
+DTSTAMP:20261214T232928Z
 DTSTART;TZID=America/New_York:20261213T180000
 DTEND;TZID=America/New_York:20261213T220000
 SUMMARY:RadQueer Productions presents SADQUEER
@@ -422,7 +300,7 @@ URL:https://gallery5arts.org/calendar/2026/12/13/radqueer-productions-prese
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-17-1900-crescent-collective@rvaburlesque
-DTSTAMP:20261214T225907Z
+DTSTAMP:20261214T232928Z
 DTSTART;TZID=America/New_York:20261217T190000
 DTEND;TZID=America/New_York:20261217T210000
 SUMMARY:Karaokque - Karaoke Sing & Striptactular
@@ -437,7 +315,7 @@ URL:https://www.rvacrescentcollective.com/events/karaokque-karaoke-sing-str
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-19-2000-gallery5@rvaburlesque
-DTSTAMP:20261214T225907Z
+DTSTAMP:20261214T232928Z
 DTSTART;TZID=America/New_York:20261219T200000
 DTEND;TZID=America/New_York:20261219T230000
 SUMMARY:Lovely Holiday Four! | 18+
@@ -452,21 +330,8 @@ DESCRIPTION:Gallery5's 3rd Saturday burlesque night: Kayy Lovely and her ho
 URL:https://www.eventbrite.com/e/lovely-holiday-four-tickets-1975036048989
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-09-0000-brm-linktree@rvaburlesque
-DTSTAMP:20261214T225907Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
-SUMMARY:Twisted Tassels: A Metal Burlesque Awakening
-LOCATION:Firehouse Theatre\, Richmond\, VA
-DESCRIPTION:Metal burlesque show listed on the Burlesque Right Meow link hu
- b. The page gave no time. The ticket page was blocked by a Cloudflare chec
- k\, so no price was read.\n\nMore info: https://firehousetheatre.ludus.com
- /200560922
-URL:https://firehousetheatre.ludus.com/200560922
-END:VEVENT
-BEGIN:VEVENT
 UID:2027-01-09-2000-firehouse@rvaburlesque
-DTSTAMP:20261214T225907Z
+DTSTAMP:20261214T232928Z
 DTSTART;TZID=America/New_York:20270109T200000
 DTEND;TZID=America/New_York:20270109T220000
 SUMMARY:Burlesque Right Meow: Twisted Tassels: A Metal Burlesque Awakening
@@ -475,14 +340,12 @@ DESCRIPTION:A metal-themed burlesque show with thrashing guitars and dark\,
   heavy beats. Doors at 7:30pm\, show at 8pm. VIP tickets include reserved 
  seating in the front two rows\, a raffle ticket and a gift from Burlesque 
  Right Meow.\n\nCost: $20 in advance\, $25 day of show\; $30 VIP\n\nMore in
- fo: https://www.firehousetheatre.org/events/burlesque-right-meow-twisted-t
- assels-a-metal-burlesque-awakening
-URL:https://www.firehousetheatre.org/events/burlesque-right-meow-twisted-ta
- ssels-a-metal-burlesque-awakening
+ fo: https://firehousetheatre.ludus.com/200560922
+URL:https://firehousetheatre.ludus.com/200560922
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-29-1930-basic-city@rvaburlesque
-DTSTAMP:20261214T225907Z
+DTSTAMP:20261214T232928Z
 DTSTART;TZID=America/New_York:20270129T193000
 DTEND;TZID=America/New_York:20270129T220000
 SUMMARY:Burlesque Right Meow

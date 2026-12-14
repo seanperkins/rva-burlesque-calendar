@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-14T22:59:07Z",
+  "lastUpdated": "2026-12-14T23:29:28Z",
   "events": [
     {
       "source": "gallery5",
@@ -72,74 +72,7 @@
     {
       "source": "rva-burlesque-festival",
       "sourceUrl": "https://rvaburlesquefestival.com/",
-      "title": "RVA Burlesque Festival 2026",
-      "date": "2026-11-05",
-      "startTime": null,
-      "endTime": null,
-      "location": null,
-      "address": null,
-      "cost": "",
-      "costValue": null,
-      "url": "https://www.zeffy.com/en-US/ticketing/2026-rva-burlesque-festival",
-      "description": "Annual RVA Burlesque Festival, running November 5th-7th, 2026 in Richmond, VA. Tickets are listed as available now on Zeffy. The festival site gave no venue, times or per-show schedule.",
-      "tags": [
-        "festival",
-        "burlesque",
-        "adult"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "instructor": null,
-      "endDate": null
-    },
-    {
-      "source": "brm-linktree",
-      "sourceUrl": "https://linktr.ee/burlesquerightmeow",
-      "title": "The 2026 RVA Burlesque Festival",
-      "date": "2026-11-05",
-      "startTime": null,
-      "endTime": null,
-      "location": "Richmond, VA",
-      "address": null,
-      "cost": "",
-      "costValue": null,
-      "url": "https://www.zeffy.com/en-US/ticketing/2026-rva-burlesque-festival",
-      "description": "The 2026 RVA Burlesque Festival in Richmond, VA, listed on the Burlesque Right Meow link hub for Nov 5-7.",
-      "tags": [
-        "festival",
-        "adult"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "unknown",
-      "instructor": null,
-      "endDate": null
-    },
-    {
-      "source": "rva-burlesque-festival",
-      "sourceUrl": "https://rvaburlesquefestival.com/",
       "title": "RVA Burlesque Festival 2026 – Thursday",
-      "date": "2026-11-05",
-      "startTime": null,
-      "endTime": null,
-      "location": "The Workshop by T&D",
-      "address": null,
-      "cost": "",
-      "costValue": null,
-      "url": "https://www.zeffy.com/en-US/ticketing/2026-rva-burlesque-festival",
-      "description": "Thursday night of the annual RVA Burlesque Festival, Nov 5-7, 2026 in Richmond, VA. Showtimes and lineup were not visible on the pages retrieved.",
-      "tags": [
-        "festival",
-        "adult"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "instructor": null,
-      "endDate": null
-    },
-    {
-      "source": "richmond-cultureworks",
-      "sourceUrl": "https://calendar.richmondcultureworks.org",
-      "title": "RVA Burlesque Festival – Thursday Night",
       "date": "2026-11-05",
       "startTime": "19:00",
       "endTime": "23:00",
@@ -147,11 +80,12 @@
       "address": "Richmond, VA",
       "cost": "$20 advance, $25 at the door",
       "costValue": 20.0,
-      "url": "https://calendar.richmondcultureworks.org/events/rva-burlesque-festival/",
-      "description": "Opening night of the 2026 RVA Burlesque Festival, three days of burlesque performers from across the country. Weekender passes are also available ($65 GA, $100 VIP).",
+      "url": "https://www.zeffy.com/en-US/ticketing/2026-rva-burlesque-festival",
+      "description": "Thursday night of the annual RVA Burlesque Festival, Nov 5-7, 2026 in Richmond, VA. Showtimes and lineup were not visible on the pages retrieved.",
       "tags": [
         "festival",
-        "adult"
+        "adult",
+        "burlesque"
       ],
       "status": "confirmed",
       "registrationStatus": "available",
@@ -163,36 +97,14 @@
       "sourceUrl": "https://rvaburlesquefestival.com/",
       "title": "RVA Burlesque Festival 2026 – Friday",
       "date": "2026-11-06",
-      "startTime": null,
-      "endTime": null,
-      "location": "Ember Music Hall",
-      "address": null,
-      "cost": "",
-      "costValue": null,
-      "url": "https://www.zeffy.com/en-US/ticketing/2026-rva-burlesque-festival",
-      "description": "Friday night of the annual RVA Burlesque Festival, Nov 5-7, 2026 in Richmond, VA. Showtimes and lineup were not visible on the pages retrieved.",
-      "tags": [
-        "festival",
-        "adult"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "instructor": null,
-      "endDate": null
-    },
-    {
-      "source": "richmond-cultureworks",
-      "sourceUrl": "https://calendar.richmondcultureworks.org",
-      "title": "RVA Burlesque Festival – Friday Night",
-      "date": "2026-11-06",
       "startTime": "19:00",
       "endTime": "23:00",
       "location": "Ember Music Hall",
       "address": "309 E Broad St, Richmond, VA 23219",
       "cost": "$25 advance, $30 at the door",
       "costValue": 25.0,
-      "url": "https://calendar.richmondcultureworks.org/events/rva-burlesque-festival/",
-      "description": "Friday night of the 2026 RVA Burlesque Festival, three days of burlesque performers from across the country. Weekender passes are also available ($65 GA, $100 VIP).",
+      "url": "https://www.zeffy.com/en-US/ticketing/2026-rva-burlesque-festival",
+      "description": "Friday night of the annual RVA Burlesque Festival, Nov 5-7, 2026 in Richmond, VA. Showtimes and lineup were not visible on the pages retrieved.",
       "tags": [
         "festival",
         "adult"
@@ -207,61 +119,17 @@
       "sourceUrl": "https://rvaburlesquefestival.com/",
       "title": "RVA Burlesque Festival 2026 – Saturday",
       "date": "2026-11-07",
-      "startTime": null,
-      "endTime": null,
-      "location": "Bolling Haxall House",
-      "address": null,
-      "cost": "",
-      "costValue": null,
-      "url": "https://www.zeffy.com/en-US/ticketing/2026-rva-burlesque-festival",
-      "description": "Saturday of the annual RVA Burlesque Festival, Nov 5-7, 2026 in Richmond, VA. Showtimes and lineup were not visible on the pages retrieved.",
-      "tags": [
-        "festival",
-        "adult"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "instructor": null,
-      "endDate": null
-    },
-    {
-      "source": "richmond-cultureworks",
-      "sourceUrl": "https://calendar.richmondcultureworks.org",
-      "title": "RVA Burlesque Festival – Saturday Night",
-      "date": "2026-11-07",
       "startTime": "19:00",
       "endTime": "23:00",
       "location": "Bolling Haxall House",
       "address": "Richmond, VA",
       "cost": "$30 advance, $35 at the door",
       "costValue": 30.0,
-      "url": "https://calendar.richmondcultureworks.org/events/rva-burlesque-festival/",
-      "description": "Saturday night of the 2026 RVA Burlesque Festival, three days of burlesque performers from across the country. Weekender passes are also available ($65 GA, $100 VIP).",
+      "url": "https://www.zeffy.com/en-US/ticketing/2026-rva-burlesque-festival",
+      "description": "Saturday of the annual RVA Burlesque Festival, Nov 5-7, 2026 in Richmond, VA. Showtimes and lineup were not visible on the pages retrieved.",
       "tags": [
         "festival",
         "adult"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "instructor": null,
-      "endDate": null
-    },
-    {
-      "source": "gallery5",
-      "sourceUrl": "https://gallery5arts.org/calendar",
-      "title": "Briney Brunch Variety Show",
-      "date": "2026-11-08",
-      "startTime": "13:00",
-      "endTime": "16:00",
-      "location": "Gallery5",
-      "address": "200 West Marshall Street, Richmond, VA 23220",
-      "cost": "",
-      "costValue": null,
-      "url": "https://gallery5arts.org/calendar/richmond-pickle-party-briney-brunch-variety-show",
-      "description": "Michelle Livigne hosts a Dolly Parton homage variety show of pickle puns, parodies and spectacles, with live music, comedy and burlesque. Doors 1 p.m., show 2 p.m.",
-      "tags": [
-        "variety",
-        "themed"
       ],
       "status": "confirmed",
       "registrationStatus": "available",
@@ -402,31 +270,9 @@
       "endDate": null
     },
     {
-      "source": "brm-linktree",
-      "sourceUrl": "https://linktr.ee/burlesquerightmeow",
-      "title": "The Reveal Revue: A Night Of Budding Burlesque Performances",
-      "date": "2026-11-28",
-      "startTime": null,
-      "endTime": null,
-      "location": "Basic City Beer Co",
-      "address": null,
-      "cost": "",
-      "costValue": null,
-      "url": "https://buytickets.at/burlesquerightmeowllc/2506569",
-      "description": "A night of budding burlesque performances presented by Burlesque Right Meow.",
-      "tags": [
-        "variety",
-        "themed"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "unknown",
-      "instructor": null,
-      "endDate": null
-    },
-    {
       "source": "basic-city",
       "sourceUrl": "https://basiccityrva.com/",
-      "title": "Burlesque Right Meow",
+      "title": "The Reveal Revue: A Night Of Budding Burlesque Performances",
       "date": "2026-11-28",
       "startTime": "19:30",
       "endTime": "22:00",
@@ -434,11 +280,12 @@
       "address": "212 W 6th St, Richmond, VA 23224",
       "cost": "",
       "costValue": null,
-      "url": "https://basiccityrva.com/calendar",
-      "description": "Burlesque Right Meow show listed on the Basic City RVA events calendar.",
+      "url": "https://buytickets.at/burlesquerightmeowllc/2506569",
+      "description": "A night of budding burlesque performances presented by Burlesque Right Meow.",
       "tags": [
         "variety",
-        "adult"
+        "adult",
+        "themed"
       ],
       "status": "confirmed",
       "registrationStatus": "unknown",
@@ -537,50 +384,6 @@
       "endDate": null
     },
     {
-      "source": "burlesque-right-meow",
-      "sourceUrl": "https://burlesquerightmeow.ticketspice.com/",
-      "title": "Pours and Pasties Burlesque and Variety Show",
-      "date": "2026-12-12",
-      "startTime": null,
-      "endTime": null,
-      "location": "Strangeways Brewing",
-      "address": "Scott's Addition, Richmond, VA",
-      "cost": "",
-      "costValue": null,
-      "url": "https://buytickets.at/burlesquerightmeowllc/2512512",
-      "description": "Burlesque Right Meow's recurring burlesque and variety show at Strangeways Brewing in Scott's Addition.",
-      "tags": [
-        "variety",
-        "recurring"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "unknown",
-      "instructor": null,
-      "endDate": null
-    },
-    {
-      "source": "brm-linktree",
-      "sourceUrl": "https://linktr.ee/burlesquerightmeow",
-      "title": "Pours and Pasties Burlesque and Variety Show",
-      "date": "2026-12-12",
-      "startTime": null,
-      "endTime": null,
-      "location": "Strangeways Brewing - Scott's Addition",
-      "address": null,
-      "cost": "",
-      "costValue": null,
-      "url": "https://buytickets.at/burlesquerightmeowllc/2512512",
-      "description": "Burlesque and variety show presented by Burlesque Right Meow at Strangeways Brewing in Scott's Addition.",
-      "tags": [
-        "variety",
-        "recurring"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "unknown",
-      "instructor": null,
-      "endDate": null
-    },
-    {
       "source": "richmond-cultureworks",
       "sourceUrl": "https://calendar.richmondcultureworks.org",
       "title": "Vavoomsday",
@@ -603,20 +406,21 @@
       "endDate": null
     },
     {
-      "source": "richmond-cultureworks",
-      "sourceUrl": "https://calendar.richmondcultureworks.org",
-      "title": "Pours and Pasties Burlesque and Variety Show!",
+      "source": "burlesque-right-meow",
+      "sourceUrl": "https://burlesquerightmeow.ticketspice.com/",
+      "title": "Pours and Pasties Burlesque and Variety Show",
       "date": "2026-12-12",
       "startTime": "20:30",
       "endTime": "23:00",
-      "location": "Strangeways Brewing RVA – Scotts Addition",
+      "location": "Strangeways Brewing",
       "address": "3110 W Leigh St, Richmond, VA 23230",
       "cost": "$15 - $22",
       "costValue": 15.0,
-      "url": "https://calendar.richmondcultureworks.org/events/pours-and-pasties-burlesque-and-variety-show-6/",
-      "description": "Burlesque and variety show presented by Burlesque Right Meow at Strangeways Brewing. Tickets are $15 in advance, $20 at the door, and $22 for VIP reserved seating.",
+      "url": "https://buytickets.at/burlesquerightmeowllc/2512512",
+      "description": "Burlesque Right Meow's recurring burlesque and variety show at Strangeways Brewing in Scott's Addition.",
       "tags": [
         "variety",
+        "recurring",
         "adult"
       ],
       "status": "confirmed",
@@ -693,28 +497,6 @@
       "endDate": null
     },
     {
-      "source": "brm-linktree",
-      "sourceUrl": "https://linktr.ee/burlesquerightmeow",
-      "title": "Twisted Tassels: A Metal Burlesque Awakening",
-      "date": "2027-01-09",
-      "startTime": null,
-      "endTime": null,
-      "location": "Firehouse Theatre",
-      "address": "Richmond, VA",
-      "cost": "",
-      "costValue": null,
-      "url": "https://firehousetheatre.ludus.com/200560922",
-      "description": "Metal burlesque show listed on the Burlesque Right Meow link hub. The page gave no time. The ticket page was blocked by a Cloudflare check, so no price was read.",
-      "tags": [
-        "themed",
-        "adult"
-      ],
-      "status": "confirmed",
-      "registrationStatus": "unknown",
-      "instructor": null,
-      "endDate": null
-    },
-    {
       "source": "firehouse",
       "sourceUrl": "https://www.firehousetheatre.org/events",
       "title": "Burlesque Right Meow: Twisted Tassels: A Metal Burlesque Awakening",
@@ -725,7 +507,7 @@
       "address": "1609 West Broad Street, Richmond, VA 23220",
       "cost": "$20 in advance, $25 day of show; $30 VIP",
       "costValue": 20,
-      "url": "https://www.firehousetheatre.org/events/burlesque-right-meow-twisted-tassels-a-metal-burlesque-awakening",
+      "url": "https://firehousetheatre.ludus.com/200560922",
       "description": "A metal-themed burlesque show with thrashing guitars and dark, heavy beats. Doors at 7:30pm, show at 8pm. VIP tickets include reserved seating in the front two rows, a raffle ticket and a gift from Burlesque Right Meow.",
       "tags": [
         "themed",
