@@ -8,7 +8,10 @@
       "variety"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Look for ANY events tagged as burlesque, cabaret, or variety shows. Gallery5 typically runs a burlesque night on the 3rd Saturday of each month, but they also host one-off troupe productions (Afrotease, Nu Caldonia Rodeo, Immodest Opulence, RadQueer, Poppy la Fae, etc.). Extract real announced dates only \u2014 do not extrapolate the recurring pattern."
+    "extraInstructions": "Look for ANY events tagged as burlesque, cabaret, or variety shows. Gallery5 typically runs a burlesque night on the 3rd Saturday of each month, but they also host one-off troupe productions (Afrotease, Nu Caldonia Rodeo, Immodest Opulence, RadQueer, Poppy la Fae, etc.). Extract real announced dates only \u2014 do not extrapolate the recurring pattern.",
+    "allowedDomains": [
+      "eventbrite.com"
+    ]
   },
   {
     "id": "burlesque-right-meow",
@@ -20,7 +23,13 @@
       "adult"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Burlesque Right Meow (BRM) produces multiple recurring series. Look for ticketed events on Ticketspice including: Pours and Pasties at Strangeways (Scott's Addition), Under The Veil at The Veil Brewing (Scott's Addition), Reveal Revue at Basic City, Baddies With Saddies / Dazzling Debuts / Nerdy Nights at Firehouse Theatre. For each event: capture venue, date, time, ticket URL. Also check https://www.scarletstarletrva.com/brmshows for the full BRM schedule."
+    "extraInstructions": "Burlesque Right Meow (BRM) produces multiple recurring series. Look for ticketed events on Ticketspice including: Pours and Pasties at Strangeways (Scott's Addition), Under The Veil at The Veil Brewing (Scott's Addition), Reveal Revue at Basic City, Baddies With Saddies / Dazzling Debuts / Nerdy Nights at Firehouse Theatre. For each event: capture venue, date, time, ticket URL. Also check https://www.scarletstarletrva.com/brmshows for the full BRM schedule.",
+    "allowedDomains": [
+      "zeffy.com",
+      "buytickets.at",
+      "scarletstarletrva.com",
+      "ticketspice.com"
+    ]
   },
   {
     "id": "ember",
@@ -54,7 +63,11 @@
       "variety"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Look for burlesque, cabaret, or pasties-related events. Recurring shows include 'Orchard After Dark' and 'RVA Burlesque Bingo'. Also check https://www.visitrichmondva.com/event/?search=burlesque for any Blue Bee listings."
+    "extraInstructions": "Look for burlesque, cabaret, or pasties-related events. Recurring shows include 'Orchard After Dark' and 'RVA Burlesque Bingo'. Also check https://www.visitrichmondva.com/event/?search=burlesque for any Blue Bee listings.",
+    "allowedDomains": [
+      "visitrichmondva.com",
+      "elliequinnpresents.square.site"
+    ]
   },
   {
     "id": "firehouse",
@@ -102,7 +115,11 @@
       "recurring"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "New cabaret/burlesque/circus/drag venue in Shockoe Bottom that opened December 2025. Their Full Moon Fest series happens around each full moon. Instagram posts and stories typically list upcoming dates; also check https://www.dreamerfxstudios.com/ if linked."
+    "extraInstructions": "New cabaret/burlesque/circus/drag venue in Shockoe Bottom that opened December 2025. Their Full Moon Fest series happens around each full moon. Instagram posts and stories typically list upcoming dates; also check https://www.dreamerfxstudios.com/ if linked.",
+    "allowedDomains": [
+      "dreamerfxstudios.com",
+      "dreamhausrva.com"
+    ]
   },
   {
     "id": "reveler",
@@ -136,7 +153,10 @@
       "adult"
     ],
     "cacheTtlHours": 168,
-    "extraInstructions": "Annual multi-day burlesque festival, currently slated for early November. Capture the festival dates, ticket links, and any satellite events at specific venues."
+    "extraInstructions": "Annual multi-day burlesque festival, currently slated for early November. Capture the festival dates, ticket links, and any satellite events at specific venues.",
+    "allowedDomains": [
+      "zeffy.com"
+    ]
   },
   {
     "id": "sparkdazzle-entertainment",
@@ -226,7 +246,11 @@
       "variety"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Richmond arts events aggregator that independently lists burlesque, cabaret, and variety shows \u2014 including Pours and Pasties, Burlesque Bingo, BRM shows, and RVA Burlesque Festival dates. Good for catching independently submitted events that may not appear on other tracked sources. Search or browse by keyword 'burlesque' or 'cabaret'."
+    "extraInstructions": "Richmond arts events aggregator that independently lists burlesque, cabaret, and variety shows \u2014 including Pours and Pasties, Burlesque Bingo, BRM shows, and RVA Burlesque Festival dates. Good for catching independently submitted events that may not appear on other tracked sources. Search or browse by keyword 'burlesque' or 'cabaret'.",
+    "allowedDomains": [
+      "etix.com",
+      "buytickets.at"
+    ]
   },
   {
     "id": "afrotease",
@@ -294,7 +318,10 @@
       "variety"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Community Instagram account (not a single troupe or venue) that aggregates burlesque/cabaret event announcements, ticket links, and a newsletter covering RVA-area shows across multiple producers and venues. Useful for catching one-off or independently produced shows (e.g. themed nerdlesque nights, guest showcases) that don't have their own dedicated event pages and aren't already surfaced by other tracked sources. Extract only posts with concrete announced dates/venues."
+    "extraInstructions": "Community Instagram account (not a single troupe or venue) that aggregates burlesque/cabaret event announcements, ticket links, and a newsletter covering RVA-area shows across multiple producers and venues. Useful for catching one-off or independently produced shows (e.g. themed nerdlesque nights, guest showcases) that don't have their own dedicated event pages and aren't already surfaced by other tracked sources. Extract only posts with concrete announced dates/venues.",
+    "allowedDomains": [
+      "linktr.ee"
+    ]
   },
   {
     "id": "strangeways-brewing",
@@ -365,7 +392,13 @@
       "adult"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Burlesque Right Meow's link hub. It is often updated before the Ticketspice page and lists upcoming Pours and Pasties (Strangeways, Scott's Addition), Dazzling Debuts and Reveal Revue dates, and the RVA Burlesque Festival (Nov 5-7, 2026) ticket links on buytickets.at and zeffy.com. Capture title, venue, date, time and ticket URL. Exclude the 'Pours and Pasties FXBG' shows, which are in Fredericksburg. Skip the performer-application and casting links, and ignore the unrelated Linktree promo links."
+    "extraInstructions": "Burlesque Right Meow's link hub. It is often updated before the Ticketspice page and lists upcoming Pours and Pasties (Strangeways, Scott's Addition), Dazzling Debuts and Reveal Revue dates, and the RVA Burlesque Festival (Nov 5-7, 2026) ticket links on buytickets.at and zeffy.com. Capture title, venue, date, time and ticket URL. Exclude the 'Pours and Pasties FXBG' shows, which are in Fredericksburg. Skip the performer-application and casting links, and ignore the unrelated Linktree promo links.",
+    "allowedDomains": [
+      "zeffy.com",
+      "buytickets.at",
+      "ticketspice.com",
+      "scarletstarletrva.com"
+    ]
   },
   {
     "id": "saffron-soleil",

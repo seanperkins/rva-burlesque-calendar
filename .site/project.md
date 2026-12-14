@@ -12,10 +12,11 @@ links:
   repo: https://github.com/seanperkins/rva-burlesque-calendar
 facts:
   platform: ["web", "ICS", "RSS"]
-  tech: ["Python", "Playwright", "GitHub Pages"]
+  tech: ["Python", "agent-browser", "Leaflet", "GitHub Pages"]
   builtWith: "Python and vanilla JS, written with Claude Code"
 ---
 
 - Scrapes Richmond venue listings on a schedule and merges confirmed, tentative, and TBA shows into one static JSON feed.
-- Generates subscribable `calendar.ics` and `feed.xml` feeds alongside a filterable web calendar and list view.
-- Zero-build static frontend hosted directly on GitHub Pages.
+- Runs on a shared self-healing calendar core: a failed source falls back to its last good shows, and `health.json` reports every source.
+- Generates subscribable `calendar.ics` and `feed.xml` feeds alongside a filterable list, calendar, and venue map.
+- Part of the [RVA Indie Arts Hub](https://seanperkins.github.io/rva-arts-hub/); zero-build static frontend on GitHub Pages.

@@ -1,12 +1,22 @@
-"""RVA Burlesque - scraper package.
+"""RVA Burlesque scraper package: thin layer over ``rva_calendar_core``.
 
-Exposes `run_all_scrapers()` which calls each source defined in
-scripts/sources.json (via Claude + agent-browser) and returns the combined
-event list. Uses scripts/.cache for source-level caching with TTLs.
+``scrape_sources()`` runs the sources in scripts/sources.json with per-source
+caching, validation and last-good fallback.
 """
 
+import _core_bootstrap  # noqa: F401
+
+from datetime import datetime, timezone
+
+from calendar_config import CONFIG
+
+from rva_calendar_core import build_source_allowed_domains, validate_events
+from rva_calendar_core.cache import read_json, resolve_fallback
+from rva_calendar_core.drivers.base import run_sources
+
 from .base import BaseScraper, Event
-from .cache import get_cache, ScraperCache, SOURCE_TTLS
+from .cache import SOURCE_TTLS, ScraperCache, get_cache
+from .claude_scraper import driver
 from .merge import merge_events, summarize_merge
 
 __all__ = [
@@ -18,63 +28,62 @@ __all__ = [
     "merge_events",
     "summarize_merge",
     "run_all_scrapers",
+    "scrape_sources",
 ]
+
+
+def scrape_sources(
+    force_refresh: bool = False,
+    sources: list[str] | None = None,
+    scrape=driver.scrape,
+) -> tuple[list[dict], set[str]]:
+    """Return (events, covered source ids).
+
+    A source is covered when its rows come from a successful scrape or a
+    still-valid cache entry; a failed source only contributes last-good rows.
+    """
+    configs = read_json(CONFIG.sources_path, [])
+    if sources:
+        configs = [c for c in configs if c["id"] in sources]
+    domains = build_source_allowed_domains(configs)
+    cache = get_cache()
+
+    events: list[dict] = []
+    covered: set[str] = set()
+    needed = []
+    for config in configs:
+        # A forced run skips the entry but keeps it as the last-good fallback.
+        entry = None if force_refresh else cache.get(config["id"])
+        if entry:
+            print(f"  [{config['id']}] cached ({len(entry.events)} events)")
+            events.extend(entry.events)
+            covered.add(config["id"])
+        else:
+            needed.append(config)
+
+    urls = {c["id"]: c["url"] for c in needed}
+    for run in run_sources(needed, scrape):
+        error = run.error
+        if error is None:
+            result = validate_events(
+                run.events, CONFIG.profile, source_allowed_domains=domains, allow_empty=True)
+            error = "; ".join(result.errors) or None
+        if error is None:
+            cache.set(run.source_id, result.events, url=urls[run.source_id])
+            print(f"  [{run.source_id}] {len(result.events)} events")
+            events.extend(result.events)
+            covered.add(run.source_id)
+            continue
+        print(f"  [{run.source_id}] failed: {error}")
+        entry = cache.cache.get(run.source_id)
+        if entry:
+            events.extend(resolve_fallback(
+                entry.last_good_events, entry.last_good_at, datetime.now(timezone.utc))[1])
+    return events, covered
 
 
 def run_all_scrapers(
     force_refresh: bool = False,
     sources: list[str] | None = None,
 ) -> list[dict]:
-    from .claude_scraper import load_sources, create_scraper
-
-    all_source_configs = load_sources()
-    all_scrapers = {cfg["id"]: cfg for cfg in all_source_configs}
-
-    if sources:
-        scrapers_to_run = {k: v for k, v in all_scrapers.items() if k in sources}
-    else:
-        scrapers_to_run = all_scrapers
-
-    cache = get_cache()
-    if force_refresh:
-        for source_id in scrapers_to_run:
-            cache.invalidate(source_id)
-        print(f"Cache cleared for: {list(scrapers_to_run.keys())}")
-
-    print(f"Running {len(scrapers_to_run)} scrapers: {list(scrapers_to_run.keys())}")
-
-    cached_events: list[dict] = []
-    scrapers_needed: list[tuple[str, dict]] = []
-
-    for source_id, config in scrapers_to_run.items():
-        entry = cache.get(source_id)
-        if entry and not force_refresh:
-            print(f"  [{source_id}] Using cache ({entry.age_minutes()} min old, {len(entry.events)} events)")
-            cached_events.extend(entry.events)
-        else:
-            scrapers_needed.append((source_id, config))
-
-    all_events: list[dict] = list(cached_events)
-
-    if scrapers_needed:
-        print(f"Scraping {len(scrapers_needed)} sources: {[s[0] for s in scrapers_needed]}")
-        for source_id, config in scrapers_needed:
-            scraper = create_scraper(config)
-            try:
-                scraped = scraper.run()
-                cache.set(source_id, scraped, url=config.get("url"))
-                all_events.extend(scraped)
-            except Exception as e:
-                print(f"  [{source_id}] Failed: {e}")
-
-    # Sort by date and de-dupe (same key as merge.py)
-    all_events.sort(key=lambda e: (e.get("date") or "", e.get("startTime") or ""))
-    seen = set()
-    unique: list[dict] = []
-    for ev in all_events:
-        key = (ev.get("date"), (ev.get("location") or "").strip().lower(), ev.get("startTime"))
-        if key not in seen:
-            seen.add(key)
-            unique.append(ev)
-    print(f"\nTotal scraped: {len(unique)} unique events")
-    return unique
+    return scrape_sources(force_refresh, sources)[0]
