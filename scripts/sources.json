@@ -8,7 +8,7 @@
       "variety"
     ],
     "cacheTtlHours": 72,
-    "extraInstructions": "Look for ANY events tagged as burlesque, cabaret, or variety shows. Gallery5 typically runs a burlesque night on the 3rd Saturday of each month, but they also host one-off troupe productions (Afrotease, Nu Caldonia Rodeo, Immodest Opulence, RadQueer, Poppy la Fae, etc.). Extract real announced dates only — do not extrapolate the recurring pattern.",
+    "extraInstructions": "Look for ANY events tagged as burlesque, cabaret, or variety shows. Gallery5 runs a burlesque night on the 3rd Saturday of each month, and its calendar summary often omits the word 'burlesque' (listing only '18+' or performer names like Kayy Lovely, Venessa Chevelle, Jo'Rie Tigerlily, Poppy la Fae, Afrotease, Nu Caldonia Rodeo, Immodest Opulence, RadQueer, etc.) — always inspect any 3rd-Saturday or 18+ showcase's detail page and its 'Get Tickets' link (Eventbrite) to confirm burlesque content, ticket price, and direct ticket URL. Extract real announced dates only — do not extrapolate the recurring pattern.",
     "allowedDomains": [
       "eventbrite.com",
       "buytickets.at",
