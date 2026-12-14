@@ -13,6 +13,7 @@ from calendar_config import CONFIG
 from rva_calendar_core import build_source_allowed_domains, validate_events
 from rva_calendar_core.cache import ScraperCache, read_json, resolve_fallback
 from rva_calendar_core.drivers.base import run_sources
+from rva_calendar_core.health import last_success_at
 
 from .cache import get_cache
 from .claude_scraper import driver
@@ -29,6 +30,15 @@ __all__ = [
 ]
 
 
+def _sanitize_error(run_error: str | None) -> str:
+    if not run_error:
+        return "validation failed"
+    exc_name = run_error.split(":", 1)[0].strip()
+    if exc_name and exc_name.isidentifier():
+        return f"scrape failed ({exc_name})"
+    return "scrape failed"
+
+
 def scrape_sources_detailed(
     force_refresh: bool = False,
     sources: list[str] | None = None,
@@ -37,10 +47,12 @@ def scrape_sources_detailed(
     config=CONFIG,
     cache: ScraperCache | None = None,
     now_utc: datetime | None = None,
+    prior_events: list[dict] | None = None,
+    prior_health: dict | None = None,
 ) -> tuple[list[dict], set[str], dict[str, tuple]]:
     """Return (events, covered source ids, per-source outcome dict).
 
-    Each outcome maps source_id -> (status, recorded_ts, error, quarantined_count),
+    Each outcome maps source_id -> (status, recorded_ts, sanitized_error, quarantined_count),
     matching ``rva_calendar_core.pipeline`` semantics independently of merged counts.
     """
     configs = read_json(config.sources_path, [])
@@ -75,13 +87,16 @@ def scrape_sources_detailed(
     urls = {c["id"]: c["url"] for c in needed}
     for run in run_sources(needed, scrape):
         error = run.error
+        public_error = _sanitize_error(run.error) if run.error else None
         quarantined = 0
         if error is None:
             result = validate_events(
                 run.events, config.profile, source_allowed_domains=domains,
                 allow_empty=True, now_utc=now)
             quarantined = len(result.quarantined)
-            error = "; ".join(result.errors) or None
+            if not result.ok:
+                error = "; ".join(result.errors) or "validation failed"
+                public_error = "validation failed"
         if error is None:
             active_cache.set(run.source_id, result.events, url=urls[run.source_id], now_utc=now)
             print(f"  [{run.source_id}] {len(result.events)} events")
@@ -92,20 +107,22 @@ def scrape_sources_detailed(
             continue
         print(f"  [{run.source_id}] failed: {error}")
         entry = active_cache.cache.get(run.source_id)
-        recorded = entry.last_good_at if entry else None
-        fallback_status = "failed"
-        fallback_rows: list[dict] = []
+        recorded = (entry and entry.last_good_at) or (
+            last_success_at(prior_health, run.source_id) if prior_health else None
+        )
         if entry:
-            fallback_status, fallback_rows = resolve_fallback(
-                entry.last_good_events, entry.last_good_at, now)
-            if fallback_rows:
-                fallback_rows = validate_events(
-                    fallback_rows, config.profile, source_allowed_domains=domains,
-                    allow_empty=True, now_utc=now).events
-                if not fallback_rows:
-                    fallback_status = "failed"
-            events.extend(fallback_rows)
-        outcomes[run.source_id] = (fallback_status, recorded, error, quarantined)
+            prior_rows = entry.last_good_events or []
+        else:
+            prior_rows = [r for r in (prior_events or []) if r.get("source") == run.source_id]
+        fallback_status, fallback_rows = resolve_fallback(prior_rows, recorded, now)
+        if fallback_rows:
+            fallback_rows = validate_events(
+                fallback_rows, config.profile, source_allowed_domains=domains,
+                allow_empty=True, now_utc=now).events
+            if not fallback_rows:
+                fallback_status = "failed"
+        events.extend(fallback_rows)
+        outcomes[run.source_id] = (fallback_status, recorded, public_error, quarantined)
     return events, covered, outcomes
 
 

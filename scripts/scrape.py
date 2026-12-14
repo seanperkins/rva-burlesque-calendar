@@ -127,6 +127,9 @@ def main(argv=None, *, config=None, scrape=None, now_utc=None, geocoder=None) ->
         return 0
 
     with PipelineLock(cfg.cache_dir / "pipeline.lock") as lock:
+        live_existing = read_json(live_events_path, {}).get("events", [])
+        health_path = cfg.data_dir / "health.json"
+        prior_health = load_health(health_path)
         cache = ScraperCache(cfg.cache_dir / "scraper_cache.json", ttls=ttls, autosave=False)
         scraped, covered, outcomes = scrape_sources_detailed(
             force_refresh=args.force,
@@ -135,9 +138,10 @@ def main(argv=None, *, config=None, scrape=None, now_utc=None, geocoder=None) ->
             config=cfg,
             cache=cache,
             now_utc=now,
+            prior_events=live_existing if targets_live else None,
+            prior_health=prior_health if targets_live else None,
         )
 
-        live_existing = read_json(live_events_path, {}).get("events", [])
         if args.no_merge:
             merged = scraped
             existing_for_guard = live_existing if targets_live else None
@@ -186,8 +190,6 @@ def main(argv=None, *, config=None, scrape=None, now_utc=None, geocoder=None) ->
             for name, text in outputs.items():
                 batch[cfg.data_dir / name] = text
             batch[registry_path] = dump_json(prune_uid_registry(registry, now), sort_keys=True)
-            health_path = cfg.data_dir / "health.json"
-            prior_health = load_health(health_path)
             prior_by_id = {
                 e["id"]: e for e in (prior_health or {}).get("sources", [])
                 if isinstance(e, dict) and "id" in e

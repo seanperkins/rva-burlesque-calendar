@@ -345,6 +345,68 @@ class RegressionGuardTests(unittest.TestCase):
                         h_q = json.loads((c2.data_dir / "health.json").read_text(encoding="utf-8"))["sources"][0]
                         self.assertEqual((h_q["status"], h_q["quarantined"]), ("ok", 1))
 
+                        # Case 4: Blocked page diagnostic marker & validation errors never leak into public health.json
+                        from rva_calendar_core.drivers.claude_browser import ClaudeBrowserDriver
+                        from scrapers.claude_scraper import driver as b_driver
+
+                        def blocked_runner(argv, **_):
+                            if argv[0] == "agent-browser":
+                                return subprocess.CompletedProcess(argv, 0, "", "")
+                            return subprocess.CompletedProcess(
+                                argv, 0, '{"blocked": true, "reason": "LOCAL_DIAGNOSTIC_MARKER <script>x</script>"}', "")
+
+                        blocked_driver = ClaudeBrowserDriver(
+                            runner=blocked_runner, which=lambda _: None,
+                            prompt_template=b_driver.prompt_template)
+                        self.assertEqual(scrape_mod.main(
+                            args_mode, config=c2, now_utc=NOW + timedelta(hours=3), geocoder=False,
+                            scrape=blocked_driver.scrape,
+                        ), 0)
+                        health_text = (c2.data_dir / "health.json").read_text(encoding="utf-8")
+                        self.assertNotIn("LOCAL_DIAGNOSTIC_MARKER", health_text)
+                        self.assertNotIn("<script>", health_text)
+                        h_blk = json.loads(health_text)["sources"][0]
+                        self.assertEqual(h_blk["error"], "scrape failed (ScrapeError)")
+
+                        # Validation error also stays sanitized
+                        self.assertEqual(scrape_mod.main(
+                            args_mode, config=c2, now_utc=NOW + timedelta(hours=4), geocoder=False,
+                            scrape=lambda s: [event(title="SECRET_PAYLOAD_ROW", url="javascript:alert(1)")],
+                        ), 0)
+                        health_text2 = (c2.data_dir / "health.json").read_text(encoding="utf-8")
+                        self.assertNotIn("SECRET_PAYLOAD_ROW", health_text2)
+                        self.assertNotIn("javascript:", health_text2)
+                        self.assertEqual(json.loads(health_text2)["sources"][0]["error"], "validation failed")
+
+            # Case 5: Fresh checkout (no local cache) with committed health.json on both sides of 14-day cutoff
+            for days_ago, expected_status in ((1, "cached-fallback"), (20, "failed")):
+                for use_custom in (False, True):
+                    with self.subTest(days_ago=days_ago, use_custom=use_custom):
+                        with tempfile.TemporaryDirectory() as td:
+                            r3 = Path(td)
+                            (r3 / "site" / "data").mkdir(parents=True)
+                            (r3 / "scripts").mkdir(parents=True)
+                            (r3 / "scripts" / "sources.json").write_text(json.dumps(SOURCES), encoding="utf-8")
+                            c3 = replace(CONFIG, root=r3)
+                            live3 = c3.data_dir / "events.json"
+                            live3.write_text(json.dumps({
+                                "lastUpdated": "2026-12-13T12:00:00Z",
+                                "events": [event(title="Active Show", date="2026-12-19")],
+                            }), encoding="utf-8")
+                            ts = (NOW - timedelta(days=days_ago)).strftime("%Y-%m-%dT%H:%M:%SZ")
+                            (c3.data_dir / "health.json").write_text(json.dumps({
+                                "lastUpdated": ts,
+                                "sources": [{"id": "gallery5", "status": "ok", "eventCount": 1, "lastSuccessAt": ts}],
+                            }), encoding="utf-8")
+                            args3 = ["--force", "--merge-from", str(live3)] if use_custom else ["--force"]
+                            self.assertEqual(scrape_mod.main(
+                                args3, config=c3, now_utc=NOW, geocoder=False,
+                                scrape=lambda s: (_ for _ in ()).throw(RuntimeError("down")),
+                            ), 0)
+                            h3 = json.loads((c3.data_dir / "health.json").read_text(encoding="utf-8"))["sources"][0]
+                            self.assertEqual(h3["status"], expected_status)
+                            self.assertEqual(h3["lastSuccessAt"], ts)
+
             # --stats uses configured source TTLs (e.g., 72h for gallery5, not default 168h)
             (root / "scripts" / "sources.json").write_text(
                 json.dumps([{**SOURCES[0], "cacheTtlHours": 72}]), encoding="utf-8")
