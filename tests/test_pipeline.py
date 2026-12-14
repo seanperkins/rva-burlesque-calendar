@@ -271,8 +271,8 @@ class RegressionGuardTests(unittest.TestCase):
             self.assertTrue((cfg.data_dir / "calendar.ics").exists())
             self.assertIn("Show 1", (cfg.data_dir / "calendar.ics").read_text(encoding="utf-8"))
 
-            # Successful --force --no-merge targeting live events.json also updates calendar.ics & feed.xml
-            updated_four = [{**four[0], "title": "Second"}, *four[1:]]
+            # Successful --force --no-merge targeting live events.json also updates calendar.ics, feed.xml & health.json
+            updated_four = [{**four[0], "title": "Second"}, *four[1:3]]
             rc4 = scrape_mod.main(
                 ["--force", "--no-merge"], config=cfg, now_utc=NOW + timedelta(hours=1),
                 geocoder=False, scrape=lambda s: updated_four,
@@ -281,6 +281,25 @@ class RegressionGuardTests(unittest.TestCase):
             self.assertIn("Second", (cfg.data_dir / "calendar.ics").read_text(encoding="utf-8"))
             self.assertIn("Second", (cfg.data_dir / "feed.xml").read_text(encoding="utf-8"))
             self.assertNotIn("Show 0", (cfg.data_dir / "calendar.ics").read_text(encoding="utf-8"))
+            health_after = json.loads((cfg.data_dir / "health.json").read_text(encoding="utf-8"))
+            g5_after = next(s for s in health_after["sources"] if s["id"] == "gallery5")
+            self.assertEqual(g5_after["eventCount"], 3)
+            self.assertEqual(g5_after["lastSuccessAt"], (NOW + timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ"))
+
+            # Symlink alias pointing to live events.json updates canonical events.json + feeds + health cleanly
+            alias = root / "events-alias.json"
+            alias.symlink_to(live)
+            updated_two = [{**four[0], "title": "Aliased"}, four[1]]
+            rc_alias = scrape_mod.main(
+                ["--force", "--no-merge", "-o", str(alias)], config=cfg,
+                now_utc=NOW + timedelta(hours=2), geocoder=False, scrape=lambda s: updated_two,
+            )
+            self.assertEqual(rc_alias, 0)
+            self.assertTrue(alias.is_symlink())
+            self.assertIn("Aliased", live.read_text(encoding="utf-8"))
+            self.assertIn("Aliased", (cfg.data_dir / "calendar.ics").read_text(encoding="utf-8"))
+            health_alias = json.loads((cfg.data_dir / "health.json").read_text(encoding="utf-8"))
+            self.assertEqual(health_alias["sources"][0]["eventCount"], 2)
 
             # --stats uses configured source TTLs (e.g., 72h for gallery5, not default 168h)
             (root / "scripts" / "sources.json").write_text(
@@ -422,7 +441,9 @@ const overnight = {
     status: 'cancelled', location: 'Gallery5', address: '200 W Marshall St',
     url: 'https://gallery5arts.org/' + 'a'.repeat(90),
 };
-const sameDayEndOvernight = { ...overnight, endDate: '2027-01-01' };
+const badSameDayEnd = { ...overnight, endDate: '2027-01-01' };
+const badDstGap = { ...overnight, status: 'confirmed', date: '2027-03-14', startTime: '02:30', endTime: '03:15' };
+const sameDayNoEndTime = { ...overnight, status: 'confirmed', endDate: '2027-01-01', endTime: null };
 const spring = { ...overnight, status: 'confirmed', date: '2027-03-14', startTime: '01:30', endTime: null };
 const fall = { ...overnight, status: 'confirmed', date: '2027-11-07', startTime: '00:30', endTime: null };
 const exactEnd = { ...overnight, status: 'confirmed', date: '2027-01-01', startTime: '20:00', endTime: null };
@@ -436,12 +457,16 @@ console.log(JSON.stringify({
     rejected, accepted, ics, gcal, maxOctets, hasLoneSurrogate,
     activeAt0015ET: ctx.isEventActive(overnight, Date.parse('2027-01-02T05:15:00Z')),
     endedAt0105ET: ctx.isEventActive(overnight, Date.parse('2027-01-02T06:05:00Z')),
+    badSameDayActive: ctx.isEventActive(badSameDayEnd, Date.parse('2027-01-02T05:00:00Z')),
+    badSameDayIcs: ctx.generateICS(badSameDayEnd),
+    badDstGapActive: ctx.isEventActive(badDstGap, Date.parse('2027-01-01T00:00:00Z')),
+    badDstGapGcal: ctx.getGoogleCalendarUrl(badDstGap),
     exactEndInclusive: ctx.isEventActive(exactEnd, Date.parse('2027-01-02T03:00:00Z')),
     springActiveAt0800Z: ctx.isEventActive(spring, Date.parse('2027-03-14T08:00:00Z')),
     fallEndedAt0645Z: ctx.isEventActive(fall, Date.parse('2027-11-07T06:45:00Z')),
     fallInclusiveAt0630Z: ctx.isEventActive(fall, Date.parse('2027-11-07T06:30:00Z')),
-    icsSameDay: ctx.generateICS(sameDayEndOvernight),
-    gcalSameDay: ctx.getGoogleCalendarUrl(sameDayEndOvernight),
+    icsSameDayNoEnd: ctx.generateICS(sameDayNoEndTime),
+    gcalSameDayNoEnd: ctx.getGoogleCalendarUrl(sameDayNoEndTime),
     icsSpring: ctx.generateICS(spring),
     gcalSpring: ctx.getGoogleCalendarUrl(spring),
     icsFall: ctx.generateICS(fall),
@@ -460,18 +485,25 @@ console.log(JSON.stringify({
         for item in out["accepted"]:
             self.assertEqual((item["tag"], item["target"], item["rel"]), ("a", "_blank", "noopener noreferrer"))
             self.assertTrue(item["href"].startswith(("http://", "https://")))
-        self.assertIn("DTSTART;TZID=America/New_York:20270101T230000", out["ics"])
-        self.assertIn("DTEND;TZID=America/New_York:20270102T010000", out["ics"])
+        self.assertIn("DTSTART:20270102T040000Z", out["ics"])
+        self.assertIn("DTEND:20270102T060000Z", out["ics"])
+        self.assertNotIn("TZID=", out["ics"])
         self.assertIn("STATUS:CANCELLED", out["ics"])
         self.assertIn("[CANCELLED]", out["ics"])
         self.assertIn("dates=20270102T040000Z%2F20270102T060000Z", out["gcal"])
-        self.assertIn("DTEND;TZID=America/New_York:20270102T010000", out["icsSameDay"])
-        self.assertIn("dates=20270102T040000Z%2F20270102T060000Z", out["gcalSameDay"])
-        self.assertIn("DTEND;TZID=America/New_York:20270314T043000", out["icsSpring"])
+        self.assertFalse(out["badSameDayActive"])
+        self.assertEqual(out["badSameDayIcs"], "")
+        self.assertFalse(out["badDstGapActive"])
+        self.assertEqual(out["badDstGapGcal"], "")
+        self.assertIn("DTEND:20270102T060000Z", out["icsSameDayNoEnd"])
+        self.assertIn("dates=20270102T040000Z%2F20270102T060000Z", out["gcalSameDayNoEnd"])
+        self.assertIn("DTSTART:20270314T063000Z", out["icsSpring"])
+        self.assertIn("DTEND:20270314T083000Z", out["icsSpring"])
         self.assertIn("dates=20270314T063000Z%2F20270314T083000Z", out["gcalSpring"])
+        self.assertIn("DTSTART:20271107T043000Z", out["icsFall"])
         self.assertIn("DTEND:20271107T063000Z", out["icsFall"])
         self.assertIn("dates=20271107T043000Z%2F20271107T063000Z", out["gcalFall"])
-        self.assertIn("DTEND;TZID=America/New_York:20270102T235959", out["icsMultiDay"])
+        self.assertIn("DTEND:20270103T045959Z", out["icsMultiDay"])
         self.assertLessEqual(out["maxOctets"], 75)
         self.assertFalse(out["hasLoneSurrogate"])
         self.assertTrue(out["activeAt0015ET"])

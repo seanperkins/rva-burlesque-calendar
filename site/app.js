@@ -226,7 +226,7 @@ function richmondParts(utcMs) {
 
 function richmondWallToUtcMs(dateStr, timeStr, fold = 0) {
     const [y, m, d] = dateStr.split("-").map(Number);
-    const [hh, mm, ss = 0] = (timeStr || "00:00:00").split(":").map(Number);
+    const [hh, mm, ss = 0] = timeStr.split(":").map(Number);
     const wallUtc = Date.UTC(y, m - 1, d, hh, mm, ss);
     const edt = wallUtc + 4 * 3600 * 1000;
     const est = wallUtc + 5 * 3600 * 1000;
@@ -238,56 +238,47 @@ function richmondWallToUtcMs(dateStr, timeStr, fold = 0) {
     return fold ? edt : est;
 }
 
-function isFallBackFold(utcMs) {
-    return richmondParts(utcMs - 3600 * 1000).stamp === richmondParts(utcMs).stamp;
-}
-
 function formatUtcStamp(utcMs) {
-    const d = new Date(utcMs);
-    const pad = n => String(n).padStart(2, "0");
-    return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}${pad(d.getUTCSeconds())}Z`;
+    return new Date(utcMs).toISOString().replace(/[-:]|\.\d{3}/g, "");
 }
 
 function resolveEffectiveWindow(event) {
     const startDate = event.date;
     let endDate = event.endDate || null;
+    if (endDate && endDate < startDate) return null;
     if (!event.startTime) {
         const endDay = endDate || startDate;
         return {
-            startUtc: richmondWallToUtcMs(startDate, "00:00:00", 0),
-            endUtc: richmondWallToUtcMs(endDay, "23:59:59", 0),
+            startUtc: richmondWallToUtcMs(startDate, "00:00:00"),
+            endUtc: richmondWallToUtcMs(endDay, "23:59:59"),
             endDateExclusive: addCalendarDays(endDay, 1)
         };
     }
-    const startUtc = richmondWallToUtcMs(startDate, event.startTime, 0);
+    const startUtc = richmondWallToUtcMs(startDate, event.startTime);
     let endUtc;
     if (event.endTime) {
-        if (event.endTime <= event.startTime && (!endDate || endDate === startDate)) {
-            endDate = addCalendarDays(startDate, 1);
+        if (event.endTime <= event.startTime) {
+            if (endDate === startDate) return null;
+            endDate = endDate || addCalendarDays(startDate, 1);
         }
         const targetDay = endDate || startDate;
-        endUtc = richmondWallToUtcMs(targetDay, event.endTime, 0);
+        endUtc = richmondWallToUtcMs(targetDay, event.endTime);
         if (endUtc <= startUtc) {
             endUtc = richmondWallToUtcMs(targetDay, event.endTime, 1);
         }
     } else if (endDate && endDate > startDate) {
-        endUtc = richmondWallToUtcMs(endDate, "23:59:59", 0);
+        endUtc = richmondWallToUtcMs(endDate, "23:59:59");
     } else {
         endUtc = startUtc + DEFAULT_DURATION_MS;
     }
+    if (endUtc <= startUtc) return null;
     return { startUtc, endUtc, endDateExclusive: null };
-}
-
-function icsTimeLine(name, utcMs) {
-    if (isFallBackFold(utcMs)) {
-        return `${name}:${formatUtcStamp(utcMs)}`;
-    }
-    return `${name};TZID=${RICHMOND_TZ}:${richmondParts(utcMs).stamp}`;
 }
 
 function isEventActive(event, nowMs = Date.now()) {
     if (!event || !event.date) return false;
-    return resolveEffectiveWindow(event).endUtc >= nowMs;
+    const win = resolveEffectiveWindow(event);
+    return win !== null && win.endUtc >= nowMs;
 }
 
 function applyFilters() {
@@ -467,9 +458,8 @@ function generateICS(event) {
         .replace(/\n/g, "\\n");
 
     const win = resolveEffectiveWindow(event);
-    const stampMs = (typeof lastUpdated === "string" && !Number.isNaN(Date.parse(lastUpdated)))
-        ? Date.parse(lastUpdated)
-        : win.startUtc;
+    if (!win) return "";
+    const stampMs = Date.parse(lastUpdated) || win.startUtc;
     const lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
@@ -485,8 +475,8 @@ function generateICS(event) {
         lines.push(`DTSTART;VALUE=DATE:${event.date.replace(/-/g, "")}`);
         lines.push(`DTEND;VALUE=DATE:${win.endDateExclusive.replace(/-/g, "")}`);
     } else {
-        lines.push(icsTimeLine("DTSTART", win.startUtc));
-        lines.push(icsTimeLine("DTEND", win.endUtc));
+        lines.push(`DTSTART:${formatUtcStamp(win.startUtc)}`);
+        lines.push(`DTEND:${formatUtcStamp(win.endUtc)}`);
     }
 
     if (event.status === "cancelled") {
@@ -513,6 +503,7 @@ function generateICS(event) {
 
 function getGoogleCalendarUrl(event) {
     const win = resolveEffectiveWindow(event);
+    if (!win) return "";
     const dates = event.startTime
         ? `${formatUtcStamp(win.startUtc)}/${formatUtcStamp(win.endUtc)}`
         : `${event.date.replace(/-/g, "")}/${win.endDateExclusive.replace(/-/g, "")}`;

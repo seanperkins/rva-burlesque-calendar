@@ -31,6 +31,7 @@ from rva_calendar_core.cache import (
     prune_uid_registry, read_json,
 )
 from rva_calendar_core.geocode import Geocoder, compute_venues
+from rva_calendar_core.health import build_health, last_success_at, load_health, source_health
 from rva_calendar_core.lock import PipelineLock
 
 from scrapers import merge_events, scrape_sources, summarize_merge
@@ -46,10 +47,6 @@ def _parse_sources(raw: str | None) -> list[str] | None:
     if not selected:
         raise ValueError("--sources requires at least one source id")
     return selected
-
-
-def _source_ttls(all_sources: list[dict]) -> dict[str, int]:
-    return {s["id"]: s.get("cacheTtlHours", DEFAULT_TTL_HOURS) for s in all_sources}
 
 
 def main(argv=None, *, config=None, scrape=None, now_utc=None, geocoder=None) -> int:
@@ -70,13 +67,13 @@ def main(argv=None, *, config=None, scrape=None, now_utc=None, geocoder=None) ->
     args = parser.parse_args(argv)
 
     cfg = config or CONFIG
-    live_events_path = cfg.data_dir / "events.json"
+    live_events_path = (cfg.data_dir / "events.json").resolve()
 
     all_sources = read_json(cfg.sources_path, [])
     if not isinstance(all_sources, list):
         print(f"ERROR: {cfg.sources_path} is not a JSON list of sources", file=sys.stderr)
         return 1
-    ttls = _source_ttls(all_sources)
+    ttls = {s["id"]: s.get("cacheTtlHours", DEFAULT_TTL_HOURS) for s in all_sources}
 
     if args.stats:
         cache = ScraperCache(cfg.cache_dir / "scraper_cache.json", ttls=ttls)
@@ -103,8 +100,8 @@ def main(argv=None, *, config=None, scrape=None, now_utc=None, geocoder=None) ->
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
 
-    output_path = Path(args.output) if args.output else live_events_path
-    targets_live = output_path.resolve() == live_events_path.resolve()
+    output_path = Path(args.output).resolve() if args.output else live_events_path
+    targets_live = output_path == live_events_path
     scraper = scrape or driver.scrape
     now = now_utc or datetime.now(timezone.utc)
     geo = Geocoder() if geocoder is None else geocoder
@@ -189,6 +186,33 @@ def main(argv=None, *, config=None, scrape=None, now_utc=None, geocoder=None) ->
             for name, text in outputs.items():
                 batch[cfg.data_dir / name] = text
             batch[registry_path] = dump_json(prune_uid_registry(registry, now), sort_keys=True)
+            health_path = cfg.data_dir / "health.json"
+            prior_health = load_health(health_path)
+            prior_by_id = {
+                e["id"]: e for e in (prior_health or {}).get("sources", [])
+                if isinstance(e, dict) and "id" in e
+            }
+            targeted = {s["id"] for s in all_sources} if selected is None else set(selected)
+            entries = []
+            for src in all_sources:
+                sid = src["id"]
+                count = sum(1 for e in merged if e["source"] == sid)
+                entry = cache.cache.get(sid)
+                if sid in covered:
+                    ts = (entry and entry.scraped_at) or payload["lastUpdated"]
+                    entries.append(source_health(sid, "ok" if count else "empty", count, ts, None, 0))
+                elif sid in targeted:
+                    ts = (entry and entry.last_good_at) or last_success_at(prior_health, sid)
+                    st = "cached-fallback" if count else "failed"
+                    entries.append(source_health(sid, st, count, ts, "scrape failed", 0))
+                else:
+                    prev = prior_by_id.get(sid)
+                    ts = (prev and prev.get("lastSuccessAt")) or (entry and entry.last_good_at)
+                    st = (prev and prev.get("status")) or ("ok" if count else "empty")
+                    entries.append(source_health(sid, st, count, ts, prev and prev.get("error"), 0))
+            health = build_health(entries, now, prior_health)
+            if read_json(health_path) != health:
+                batch[health_path] = dump_json(health)
             if geo:
                 venues_path = cfg.data_dir / "venues.json"
                 venues, venues_changed = compute_venues(merged, venues_path, geo)
