@@ -624,7 +624,8 @@ console.log(JSON.stringify({
             self.assertEqual(text.count("_blank"), text.count("noopener noreferrer"))
 
     def test_hub_cross_link(self):
-        self.assertIn('href="https://seanperkins.github.io/rva-arts-hub/"', self.page)
+        self.assertIn('class="hub-banner"', self.page)
+        self.assertIn('href="https://seanperkins.github.io/rva-arts-hub/?scenes=burlesque"', self.page)
 
 
 if __name__ == "__main__":

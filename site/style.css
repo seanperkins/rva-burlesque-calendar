@@ -998,6 +998,41 @@ footer .hub-link {
     margin-top: 0.75rem;
 }
 
+.hub-banner {
+    background: var(--bg-soft);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1.25rem;
+}
+
+.hub-banner-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+    color: var(--text);
+}
+
+.hub-banner-btn {
+    display: inline-block;
+    background: var(--wine);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.45rem 0.9rem;
+    border-radius: 6px;
+    border: 1px solid var(--accent);
+    white-space: nowrap;
+}
+
+.hub-banner-btn:hover {
+    background: var(--wine-deep);
+    color: var(--accent-hover);
+}
+
 /* Responsive */
 @media (max-width: 600px) {
     .brand-title {
