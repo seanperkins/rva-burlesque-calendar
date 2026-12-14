@@ -664,6 +664,8 @@ main {
 }
 
 .cal-event {
+    display: block;
+    text-decoration: none;
     font-size: 0.7rem;
     padding: 0.18rem 0.35rem;
     margin: 0.15rem 0;
@@ -991,7 +993,8 @@ footer .disclaimer {
     margin-right: auto;
 }
 
-footer .sources {
+footer .sources,
+footer .hub-link {
     margin-top: 0.75rem;
 }
 
