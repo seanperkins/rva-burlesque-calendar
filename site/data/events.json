@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T13:00:05Z",
+  "lastUpdated": "2026-12-18T13:00:03Z",
   "events": [
     {
       "source": "gallery5",
@@ -485,8 +485,9 @@
       "cost": "From $23.18",
       "costValue": 23.18,
       "url": "https://www.eventbrite.com/e/lovely-holiday-four-tickets-1975036048989",
-      "description": "Gallery5's 3rd Saturday burlesque night: Kayy Lovely and her holiday misfits throw the Christmas party of the year. Doors 8pm, show 9pm, 18+ only. Cast: Jo'Rie Tigerlily, Jungle Julia, Kayy Lovely, Mx. Casey Camp, Poppy la Fae, Qing Blaze, Storm Psycho 6, and host Venessa Chevelle. Gogo: Serenity Siren. Kittens: Darshe Dazzles and Serenity Siren.",
+      "description": "Gallery5's 3rd Saturday burlesque night. Kayy Lovely and her holiday misfits return for the fourth annual Christmas party. Doors 8pm, show 9pm, 18+ only. Cast: Jorie Tigerlily, Jungle Julia, Kayy Lovely, Mx. Casey Camp, Poppy la Fae, Qing Blaze, Storm Psycho 6, host Venessa Chevelle. Gogo: Serenity Siren. Kittens: Darshe Dazzles and Serenity Siren.",
       "tags": [
+        "variety",
         "themed",
         "adult",
         "recurring"
@@ -505,10 +506,10 @@
       "endTime": "22:00",
       "location": "Firehouse Theatre",
       "address": "1609 West Broad Street, Richmond, VA 23220",
-      "cost": "$20 in advance, $25 day of show; $30 VIP",
+      "cost": "$20 adv / $25 day of show / $30 VIP",
       "costValue": 20,
       "url": "https://firehousetheatre.ludus.com/200560922",
-      "description": "A metal-themed burlesque show with thrashing guitars and dark, heavy beats. Doors at 7:30pm, show at 8pm. VIP tickets include reserved seating in the front two rows, a raffle ticket and a gift from Burlesque Right Meow.",
+      "description": "Metal-themed burlesque show with thrashing guitars and dark, heavy beats, hosted by Murphy Lawless. Features Betty Vou Plaît, Hunny du Bunns, Kat Serpentine, Leila Lovely, Mother Other, Nastya Nice, Ruby Stardust, Scarlet Starlet, Siren St. Jupiter, Spirit Nyx and Tarsenna. Doors at 7:30pm. VIP includes reserved seating in the front two rows, a raffle ticket and a gift. Ages 18+.",
       "tags": [
         "themed",
         "adult"
