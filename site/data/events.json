@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-18T13:00:03Z",
+  "lastUpdated": "2026-12-22T13:00:04Z",
   "events": [
     {
       "source": "gallery5",
@@ -498,6 +498,28 @@
       "endDate": null
     },
     {
+      "source": "dreamhaus",
+      "sourceUrl": "https://www.instagram.com/dreamhausrva/",
+      "title": "The Untitled Christmas Show Encore!",
+      "date": "2026-12-23",
+      "startTime": "19:00",
+      "endTime": "21:00",
+      "location": "DreamHaus",
+      "address": "110 N 18th St, Richmond, VA 23223",
+      "cost": "From $20",
+      "costValue": 20,
+      "url": "https://www.eventbrite.com/e/the-untitled-christmas-show-encore-tickets-2006496474970",
+      "description": "A Christmas cabaret hosted by Alvan and Kam, with a lineup of performers. Doors at 5:30 PM. All ages. The listing doesn't mention burlesque acts.",
+      "tags": [
+        "variety",
+        "themed"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null
+    },
+    {
       "source": "firehouse",
       "sourceUrl": "https://www.firehousetheatre.org/events",
       "title": "Burlesque Right Meow: Twisted Tassels: A Metal Burlesque Awakening",
@@ -506,13 +528,14 @@
       "endTime": "22:00",
       "location": "Firehouse Theatre",
       "address": "1609 West Broad Street, Richmond, VA 23220",
-      "cost": "$20 adv / $25 day of show / $30 VIP",
+      "cost": "$20 in advance, $25 day of show, $30 VIP",
       "costValue": 20,
       "url": "https://firehousetheatre.ludus.com/200560922",
-      "description": "Metal-themed burlesque show with thrashing guitars and dark, heavy beats, hosted by Murphy Lawless. Features Betty Vou Plaît, Hunny du Bunns, Kat Serpentine, Leila Lovely, Mother Other, Nastya Nice, Ruby Stardust, Scarlet Starlet, Siren St. Jupiter, Spirit Nyx and Tarsenna. Doors at 7:30pm. VIP includes reserved seating in the front two rows, a raffle ticket and a gift. Ages 18+.",
+      "description": "Metal-themed burlesque show with thrashing guitars and dark, heavy beats. Featuring Betty Vou Plaît, Hunny du Bunns, Kat Serpentine, Leila Lovely, Mother Other, Nastya Nice, Ruby Stardust, Scarlet Starlet, Siren St. Jupiter, Spirit Nyx and Tarsenna, hosted by Murphy Lawless. Doors 7:30pm. 18+.",
       "tags": [
         "themed",
-        "adult"
+        "adult",
+        "variety"
       ],
       "status": "confirmed",
       "registrationStatus": "available",
