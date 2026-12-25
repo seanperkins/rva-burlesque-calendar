@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-22T13:00:04Z",
+  "lastUpdated": "2026-12-25T13:00:05Z",
   "events": [
     {
       "source": "gallery5",
@@ -528,14 +528,36 @@
       "endTime": "22:00",
       "location": "Firehouse Theatre",
       "address": "1609 West Broad Street, Richmond, VA 23220",
-      "cost": "$20 in advance, $25 day of show, $30 VIP",
+      "cost": "$20 adv / $25 day of show; $30 VIP",
       "costValue": 20,
       "url": "https://firehousetheatre.ludus.com/200560922",
-      "description": "Metal-themed burlesque show with thrashing guitars and dark, heavy beats. Featuring Betty Vou Plaît, Hunny du Bunns, Kat Serpentine, Leila Lovely, Mother Other, Nastya Nice, Ruby Stardust, Scarlet Starlet, Siren St. Jupiter, Spirit Nyx and Tarsenna, hosted by Murphy Lawless. Doors 7:30pm. 18+.",
+      "description": "Firehouse Fringe metal-themed burlesque show hosted by Murphy Lawless, featuring Betty Vou Plaît, Hunny du Bunns, Kat Serpentine, Leila Lovely, Mother Other, Nastya Nice, Ruby Stardust, Scarlet Starlet, Siren St. Jupiter, Spirit Nyx and Tarsenna. Doors at 7:30pm. Ages 18+. VIP includes reserved front-two-row seating and a raffle ticket.",
       "tags": [
         "themed",
+        "adult"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "available",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "gallery5",
+      "sourceUrl": "https://gallery5arts.org/calendar",
+      "title": "Welcome to Draglesque!!",
+      "date": "2027-01-16",
+      "startTime": "20:00",
+      "endTime": "22:00",
+      "location": "Gallery5",
+      "address": "200 West Marshall Street, Richmond, VA 23220",
+      "cost": "From $17.85",
+      "costValue": 17.85,
+      "url": "https://www.eventbrite.com/e/welcome-to-draglesque-tickets-2007771623975",
+      "description": "Draglesque presented by Vera Vandertunt and Red Herring, hosted by Vera Vandertunt & Red Herring. 18+ only. Listed in Eventbrite's 'Burlesque at Gallery5' collection.",
+      "tags": [
+        "variety",
         "adult",
-        "variety"
+        "recurring"
       ],
       "status": "confirmed",
       "registrationStatus": "available",
@@ -557,6 +579,28 @@
       "description": "Burlesque Right Meow show listed on the Basic City RVA public events calendar.",
       "tags": [
         "variety",
+        "adult"
+      ],
+      "status": "confirmed",
+      "registrationStatus": "unknown",
+      "instructor": null,
+      "endDate": null
+    },
+    {
+      "source": "rva-burlesque-festival",
+      "sourceUrl": "https://rvaburlesquefestival.com/",
+      "title": "RVA Burlesque Festival 2027 (Thursday, September 23 – Saturday, September 25)",
+      "date": "2027-09-23",
+      "startTime": null,
+      "endTime": null,
+      "location": "Richmond, VA",
+      "address": "Richmond, VA",
+      "cost": "",
+      "costValue": null,
+      "url": "https://rvaburlesquefestival.com/",
+      "description": "The homepage says the 2027 RVA Burlesque Festival will take place Thursday September 23rd through Saturday September 25th in Richmond, VA. Applications open March 1st. No venues, show times, ticket links or satellite events were listed on the page.",
+      "tags": [
+        "festival",
         "adult"
       ],
       "status": "confirmed",

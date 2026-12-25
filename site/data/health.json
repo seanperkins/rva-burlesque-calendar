@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-22T13:00:04Z",
+  "lastUpdated": "2026-12-25T13:00:05Z",
   "sources": [
     {
       "id": "afrotease",
       "status": "empty",
       "eventCount": 0,
-      "lastSuccessAt": "2026-12-22T13:00:04Z",
+      "lastSuccessAt": "2026-12-25T13:00:05Z",
       "quarantined": 0
     },
     {
@@ -20,14 +20,14 @@
       "id": "blue-bee",
       "status": "empty",
       "eventCount": 1,
-      "lastSuccessAt": "2026-12-22T13:00:04Z",
+      "lastSuccessAt": "2026-12-25T13:00:05Z",
       "quarantined": 0
     },
     {
       "id": "brm-linktree",
       "status": "ok",
       "eventCount": 0,
-      "lastSuccessAt": "2026-12-22T13:00:04Z",
+      "lastSuccessAt": "2026-12-25T13:00:05Z",
       "quarantined": 0
     },
     {
@@ -42,14 +42,14 @@
       "id": "crescent-collective",
       "status": "empty",
       "eventCount": 3,
-      "lastSuccessAt": "2026-12-22T13:00:04Z",
+      "lastSuccessAt": "2026-12-25T13:00:05Z",
       "quarantined": 0
     },
     {
       "id": "dreamhaus",
-      "status": "ok",
+      "status": "empty",
       "eventCount": 3,
-      "lastSuccessAt": "2026-12-22T13:00:04Z",
+      "lastSuccessAt": "2026-12-25T13:00:05Z",
       "quarantined": 0
     },
     {
@@ -64,42 +64,42 @@
       "id": "ember",
       "status": "empty",
       "eventCount": 0,
-      "lastSuccessAt": "2026-12-22T13:00:04Z",
+      "lastSuccessAt": "2026-12-25T13:00:05Z",
       "quarantined": 0
     },
     {
       "id": "firehouse",
       "status": "ok",
       "eventCount": 1,
-      "lastSuccessAt": "2026-12-22T13:00:04Z",
+      "lastSuccessAt": "2026-12-25T13:00:05Z",
       "quarantined": 0
     },
     {
       "id": "galaxycon-richmond-after-dark",
       "status": "empty",
       "eventCount": 0,
-      "lastSuccessAt": "2026-12-15T13:00:05Z",
+      "lastSuccessAt": "2026-12-25T13:00:05Z",
       "quarantined": 0
     },
     {
       "id": "gallery5",
-      "status": "empty",
-      "eventCount": 8,
-      "lastSuccessAt": "2026-12-22T13:00:04Z",
+      "status": "ok",
+      "eventCount": 9,
+      "lastSuccessAt": "2026-12-25T13:00:05Z",
       "quarantined": 0
     },
     {
       "id": "grandstaff-stein",
       "status": "empty",
       "eventCount": 0,
-      "lastSuccessAt": "2026-12-22T13:00:04Z",
+      "lastSuccessAt": "2026-12-25T13:00:05Z",
       "quarantined": 0
     },
     {
       "id": "hardywood",
       "status": "empty",
       "eventCount": 0,
-      "lastSuccessAt": "2026-12-22T13:00:04Z",
+      "lastSuccessAt": "2026-12-25T13:00:05Z",
       "quarantined": 0
     },
     {
@@ -114,7 +114,7 @@
       "id": "nu-rodeo-caldonia",
       "status": "empty",
       "eventCount": 0,
-      "lastSuccessAt": "2026-12-22T13:00:04Z",
+      "lastSuccessAt": "2026-12-25T13:00:05Z",
       "quarantined": 0
     },
     {
@@ -145,7 +145,7 @@
       "id": "radqueer-productions",
       "status": "empty",
       "eventCount": 0,
-      "lastSuccessAt": "2026-12-22T13:00:04Z",
+      "lastSuccessAt": "2026-12-25T13:00:05Z",
       "quarantined": 0
     },
     {
@@ -160,49 +160,49 @@
       "id": "richmond-cultureworks",
       "status": "empty",
       "eventCount": 1,
-      "lastSuccessAt": "2026-12-22T13:00:04Z",
+      "lastSuccessAt": "2026-12-25T13:00:05Z",
       "quarantined": 0
     },
     {
       "id": "richmond-triangle-players",
       "status": "empty",
       "eventCount": 0,
-      "lastSuccessAt": "2026-12-22T13:00:04Z",
+      "lastSuccessAt": "2026-12-25T13:00:05Z",
       "quarantined": 0
     },
     {
       "id": "rva-burlesque-festival",
-      "status": "empty",
-      "eventCount": 3,
-      "lastSuccessAt": "2026-12-15T13:00:05Z",
+      "status": "ok",
+      "eventCount": 4,
+      "lastSuccessAt": "2026-12-25T13:00:05Z",
       "quarantined": 0
     },
     {
       "id": "rva-burlesque-instagram",
       "status": "empty",
       "eventCount": 0,
-      "lastSuccessAt": "2026-12-22T13:00:04Z",
+      "lastSuccessAt": "2026-12-25T13:00:05Z",
       "quarantined": 0
     },
     {
       "id": "saffron-soleil",
       "status": "empty",
       "eventCount": 0,
-      "lastSuccessAt": "2026-12-22T13:00:04Z",
+      "lastSuccessAt": "2026-12-25T13:00:05Z",
       "quarantined": 0
     },
     {
       "id": "sparkdazzle-entertainment",
       "status": "empty",
       "eventCount": 0,
-      "lastSuccessAt": "2026-12-22T13:00:04Z",
+      "lastSuccessAt": "2026-12-25T13:00:05Z",
       "quarantined": 0
     },
     {
       "id": "strangeways-brewing",
       "status": "empty",
       "eventCount": 0,
-      "lastSuccessAt": "2026-12-22T13:00:04Z",
+      "lastSuccessAt": "2026-12-25T13:00:05Z",
       "quarantined": 0
     },
     {
@@ -225,7 +225,7 @@
       "id": "veil-brewing",
       "status": "empty",
       "eventCount": 0,
-      "lastSuccessAt": "2026-12-22T13:00:04Z",
+      "lastSuccessAt": "2026-12-25T13:00:05Z",
       "quarantined": 0
     },
     {
