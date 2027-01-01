@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-29T13:00:05Z",
+  "lastUpdated": "2027-01-01T13:00:04Z",
   "sources": [
     {
       "id": "afrotease",
@@ -26,17 +26,16 @@
     {
       "id": "brm-linktree",
       "status": "ok",
-      "eventCount": 1,
+      "eventCount": 0,
       "lastSuccessAt": "2026-12-29T13:00:05Z",
       "quarantined": 0
     },
     {
       "id": "burlesque-right-meow",
-      "status": "failed",
-      "eventCount": 1,
-      "lastSuccessAt": "2026-12-08T13:01:22Z",
-      "quarantined": 0,
-      "error": "scrape failed (ScrapeError)"
+      "status": "ok",
+      "eventCount": 6,
+      "lastSuccessAt": "2027-01-01T13:00:04Z",
+      "quarantined": 0
     },
     {
       "id": "crescent-collective",
@@ -149,11 +148,10 @@
     },
     {
       "id": "reveler",
-      "status": "failed",
+      "status": "empty",
       "eventCount": 1,
-      "lastSuccessAt": "2026-12-08T13:04:17Z",
-      "quarantined": 0,
-      "error": "scrape failed (ScrapeError)"
+      "lastSuccessAt": "2027-01-01T13:00:04Z",
+      "quarantined": 0
     },
     {
       "id": "richmond-cultureworks",
